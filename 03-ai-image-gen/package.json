@@ -1,0 +1,13 @@
+{
+  "name": "ai-image-generator",
+  "version": "1.0.0",
+  "description": "AI 图片生成器 MVP",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["ai", "image", "generator", "mvp"],
+  "author": "",
+  "license": "MIT"
+}

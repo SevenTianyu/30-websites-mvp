@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FormBuilder - 在线表单生成器</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-wpforms"></i>
+                <span>FormBuilder</span>
+            </div>
+            <div class="nav-tabs">
+                <button class="tab-btn active" data-tab="builder">
+                    <i class="fas fa-pen-ruler"></i> 表单设计
+                </button>
+                <button class="tab-btn" data-tab="preview">
+                    <i class="fas fa-eye"></i> 预览
+                </button>
+                <button class="tab-btn" data-tab="responses">
+                    <i class="fas fa-chart-bar"></i> 数据收集
+                </button>
+                <button class="tab-btn" data-tab="share">
+                    <i class="fas fa-share-alt"></i> 分享
+                </button>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="app.clearForm()">
+                    <i class="fas fa-trash"></i> 清空
+                </button>
+                <button class="btn btn-primary" onclick="app.saveForm()">
+                    <i class="fas fa-save"></i> 保存
+                </button>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 表单设计页 -->
+            <div id="builder-tab" class="tab-content active">
+                <div class="builder-layout">
+                    <!-- 左侧字段面板 -->
+                    <aside class="fields-panel">
+                        <h3><i class="fas fa-cubes"></i> 字段组件</h3>
+                        <div class="field-categories">
+                            <div class="category">
+                                <h4>基础字段</h4>
+                                <div class="field-items">
+                                    <div class="field-item" draggable="true" data-type="text">
+                                        <i class="fas fa-font"></i>
+                                        <span>单行文本</span>
+                                    </div>
+                                    <div class="field-item" draggable="true" data-type="textarea">
+                                        <i class="fas fa-align-left"></i>
+                                        <span>多行文本</span>
+                                    </div>
+                                    <div class="field-item" draggable="true" data-type="number">
+                                        <i class="fas fa-hashtag"></i>
+                                        <span>数字</span>
+                                    </div>
+                                    <div class="field-item" draggable="true" data-type="email">
+                                        <i class="fas fa-envelope"></i>
+                                        <span>邮箱</span>
+                                    </div>
+                                    <div class="field-item" draggable="true" data-type="tel">
+                                        <i class="fas fa-phone"></i>
+                                        <span>电话</span>
+                                    </div>
+                                    <div class="field-item" draggable="true" data-type="date">
+                                        <i class="fas fa-calendar"></i>
+                                        <span>日期</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="category">
+                                <h4>选择字段</h4>
+                                <div class="field-items">
+                                    <div class="field-item" draggable="true" data-type="select">
+                                        <i class="fas fa-list"></i>
+                                        <span>下拉选择</span>
+                                    </div>
+                                    <div class="field-item" draggable="true" data-type="radio">
+                                        <i class="fas fa-dot-circle"></i>
+                                        <span>单选框</span>
+                                    </div>
+                                    <div class="field-item" draggable="true" data-type="checkbox">
+                                        <i class="fas fa-check-square"></i>
+                                        <span>多选框</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="category">
+                                <h4>高级字段</h4>
+                                <div class="field-items">
+                                    <div class="field-item" draggable="true" data-type="file">
+                                        <i class="fas fa-file-upload"></i>
+                                        <span>文件上传</span>
+                                    </div>
+                                    <div class="field-item" draggable="true" data-type="rating">
+                                        <i class="fas fa-star"></i>
+                                        <span>评分</span>
+                                    </div>
+                                    <div class="field-item" draggable="true" data-type="divider">
+                                        <i class="fas fa-minus"></i>
+                                        <span>分隔线</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- 中间设计画布 -->
+                    <div class="design-canvas">
+                        <div class="form-header editable" onclick="app.editFormHeader()">
+                            <h1 id="form-title">未命名表单</h1>
+                            <p id="form-desc">点击编辑表单标题和描述...</p>
+                        </div>
+                        <div class="form-canvas" id="form-canvas">
+                            <div class="empty-state">
+                                <i class="fas fa-hand-pointer"></i>
+                                <p>从左侧拖拽字段到这里</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右侧属性面板 -->
+                    <aside class="properties-panel">
+                        <h3><i class="fas fa-sliders-h"></i> 属性设置</h3>
+                        <div id="properties-content">
+                            <div class="empty-properties">
+                                <i class="fas fa-mouse-pointer"></i>
+                                <p>点击字段编辑属性</p>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <!-- 预览页 -->
+            <div id="preview-tab" class="tab-content">
+                <div class="preview-container">
+                    <div class="preview-form" id="preview-form">
+                        <div class="form-header">
+                            <h1>未命名表单</h1>
+                            <p>点击编辑表单标题和描述...</p>
+                        </div>
+                        <div class="empty-state">
+                            <i class="fas fa-clipboard-list"></i>
+                            <p>表单暂无内容</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 数据收集页 -->
+            <div id="responses-tab" class="tab-content">
+                <div class="responses-container">
+                    <div class="responses-header">
+                        <h2><i class="fas fa-database"></i> 收集的数据</h2>
+                        <div class="responses-stats">
+                            <div class="stat-card">
+                                <span class="stat-number" id="total-responses">0</span>
+                                <span class="stat-label">总提交数</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number" id="today-responses">0</span>
+                                <span class="stat-label">今日提交</span>
+                            </div>
+                        </div>
+                        <div class="responses-actions">
+                            <button class="btn btn-secondary" onclick="app.exportData()">
+                                <i class="fas fa-download"></i> 导出数据
+                            </button>
+                            <button class="btn btn-danger" onclick="app.clearData()">
+                                <i class="fas fa-trash"></i> 清空数据
+                            </button>
+                        </div>
+                    </div>
+                    <div class="responses-table-container">
+                        <table class="responses-table" id="responses-table">
+                            <thead>
+                                <tr>
+                                    <th>提交时间</th>
+                                    <th>数据内容</th>
+                                </tr>
+                            </thead>
+                            <tbody id="responses-tbody">
+                                <tr class="empty-row">
+                                    <td colspan="2">
+                                        <i class="fas fa-inbox"></i>
+                                        <p>暂无数据</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 分享页 -->
+            <div id="share-tab" class="tab-content">
+                <div class="share-container">
+                    <h2><i class="fas fa-share-nodes"></i> 分享表单</h2>
+                    <div class="share-card">
+                        <div class="share-link-section">
+                            <label>表单链接</label>
+                            <div class="share-input-group">
+                                <input type="text" id="share-link" readonly value="http://localhost:3512/form/public">
+                                <button class="btn btn-primary" onclick="app.copyLink()">
+                                    <i class="fas fa-copy"></i> 复制链接
+                                </button>
+                            </div>
+                        </div>
+                        <div class="share-qr-section">
+                            <label>二维码</label>
+                            <div class="qr-code" id="qr-code">
+                                <div class="qr-placeholder">
+                                    <i class="fas fa-qrcode"></i>
+                                    <p>扫码填写表单</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="share-embed-section">
+                            <label>嵌入代码</label>
+                            <div class="embed-code">
+                                <textarea id="embed-code" readonly><iframe src="http://localhost:3512/form/public" width="100%" height="600" frameborder="0"></iframe></textarea>
+                                <button class="btn btn-secondary" onclick="app.copyEmbed()">
+                                    <i class="fas fa-copy"></i> 复制代码
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 模态框：编辑表单标题 -->
+    <div class="modal" id="header-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>编辑表单信息</h3>
+                <button class="close-btn" onclick="app.closeModal('header-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>表单标题</label>
+                    <input type="text" id="edit-form-title" placeholder="输入表单标题">
+                </div>
+                <div class="form-group">
+                    <label>表单描述</label>
+                    <textarea id="edit-form-desc" rows="3" placeholder="输入表单描述"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="app.closeModal('header-modal')">取消</button>
+                <button class="btn btn-primary" onclick="app.saveHeader()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 提示消息 -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

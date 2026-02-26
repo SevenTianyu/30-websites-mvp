@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>思维导图工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        * { box-sizing: border-box; user-select: none; }
+        body { margin: 0; overflow: hidden; font-family: 'Segoe UI', system-ui, sans-serif; }
+        
+        #canvas-container {
+            width: 100vw;
+            height: 100vh;
+            background: #f8fafc;
+            background-image: 
+                radial-gradient(circle at 1px 1px, #cbd5e1 1px, transparent 0);
+            background-size: 20px 20px;
+            cursor: grab;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #canvas-container:active { cursor: grabbing; }
+        
+        #mindmap-layer {
+            position: absolute;
+            transform-origin: 0 0;
+            will-change: transform;
+        }
+        
+        .node {
+            position: absolute;
+            background: white;
+            border: 2px solid #3b82f6;
+            border-radius: 8px;
+            padding: 10px 16px;
+            min-width: 80px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+            font-size: 14px;
+            color: #1e293b;
+            z-index: 10;
+        }
+        
+        .node:hover {
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .node.selected {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.3);
+        }
+        
+        .node.root {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            border: none;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 14px 24px;
+        }
+        
+        .node input {
+            background: transparent;
+            border: none;
+            text-align: center;
+            font-size: inherit;
+            color: inherit;
+            width: 100%;
+            outline: none;
+            font-family: inherit;
+        }
+        
+        .node-actions {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+            gap: 4px;
+            background: white;
+            padding: 4px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            z-index: 100;
+        }
+        
+        .node:hover .node-actions,
+        .node.selected .node-actions {
+            display: flex;
+        }
+        
+        .action-btn {
+            width: 24px;
+            height: 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        
+        .action-btn.add { background: #22c55e; color: white; }
+        .action-btn.add:hover { background: #16a34a; }
+        .action-btn.delete { background: #ef4444; color: white; }
+        .action-btn.delete:hover { background: #dc2626; }
+        
+        svg.connections {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        path.connection {
+            fill: none;
+            stroke: #94a3b8;
+            stroke-width: 2;
+            transition: stroke 0.2s;
+        }
+        
+        path.connection:hover {
+            stroke: #64748b;
+            stroke-width: 3;
+        }
+        
+        .toolbar {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            gap: 8px;
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        
+        .toolbar button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .btn-primary { background: #3b82f6; color: white; }
+        .btn-primary:hover { background: #2563eb; }
+        .btn-secondary { background: #f1f5f9; color: #475569; }
+        .btn-secondary:hover { background: #e2e8f0; }
+        .btn-success { background: #22c55e; color: white; }
+        .btn-success:hover { background: #16a34a; }
+        
+        .zoom-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: white;
+            padding: 8px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        
+        .zoom-controls button {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            background: #f1f5f9;
+            color: #475569;
+            transition: all 0.2s;
+        }
+        
+        .zoom-controls button:hover { background: #e2e8f0; }
+        
+        .help-panel {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            font-size: 13px;
+            color: #64748b;
+            z-index: 1000;
+            max-width: 280px;
+        }
+        
+        .help-panel h4 { margin: 0 0 8px 0; color: #334155; font-size: 14px; }
+        .help-panel p { margin: 4px 0; }
+        .help-panel kbd {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        
+        .export-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 8px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 8px;
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 150px;
+        }
+        
+        .export-menu.show { display: flex; }
+        
+        .export-menu button {
+            width: 100%;
+            justify-content: flex-start;
+            padding: 10px 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 工具栏 -->
+    <div class="toolbar">
+        <button class="btn-primary" onclick="addChildNode()">
+            <span>➕</span> 添加子节点
+        </button>
+        <button class="btn-secondary" onclick="deleteNode()">
+            <span>🗑️</span> 删除节点
+        </button>
+        <button class="btn-secondary" onclick="resetView()">
+            <span>⟲</span> 重置视图
+        </button>
+        <div style="position: relative;">
+            <button class="btn-success" onclick="toggleExportMenu()">
+                <span>💾</span> 导出
+            </button>
+            <div class="export-menu" id="exportMenu">
+                <button class="btn-secondary" onclick="exportImage()">🖼️ 导出图片</button>
+                <button class="btn-secondary" onclick="exportPDF()">📄 导出 PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 缩放控制 -->
+    <div class="zoom-controls">
+        <button onclick="zoomIn()">+</button>
+        <button onclick="zoomOut()">−</button>
+        <button onclick="resetZoom()">⟲</button>
+    </div>
+
+    <!-- 帮助面板 -->
+    <div class="help-panel">
+        <h4>🎮 快捷键</h4>
+        <p><kbd>Tab</kbd> - 添加子节点</p>
+        <p><kbd>Enter</kbd> - 添加兄弟节点</p>
+        <p><kbd>Delete</kbd> / <kbd>Backspace</kbd> - 删除节点</p>
+        <p><kbd>双击</kbd> - 编辑节点</p>
+        <p><kbd>滚轮</kbd> - 缩放画布</p>
+        <p><kbd>拖拽</kbd> - 移动节点/画布</p>
+    </div>
+
+    <!-- 画布容器 -->
+    <div id="canvas-container">
+        <svg class="connections" id="connections"></svg>
+        <div id="mindmap-layer">
+            <!-- 节点将动态生成 -->
+        </div>
+    </div>
+
+    <script>
+        // ============ 状态管理 ============
+        let nodes = new Map();
+        let nextId = 1;
+        let selectedNodeId = null;
+        let scale = 1;
+        let translateX = 0;
+        let translateY = 0;
+        let isDragging = false;
+        let isNodeDragging = false;
+        let draggedNodeId = null;
+        let dragOffsetX = 0;
+        let dragOffsetY = 0;
+        let lastMouseX = 0;
+        let lastMouseY = 0;
+
+        // ============ 初始化 ============
+        function init() {
+            // 创建根节点
+            createNode(0, 0, '中心主题', null, true);
+            updateTransform();
+            centerOnRoot();
+        }
+
+        // ============ 节点操作 ============
+        function createNode(x, y, text = '新节点', parentId = null, isRoot = false) {
+            const id = nextId++;
+            const node = {
+                id,
+                x,
+                y,
+                text,
+                parentId,
+                isRoot,
+                children: []
+            };
+            nodes.set(id, node);
+            
+            if (parentId !== null) {
+                const parent = nodes.get(parentId);
+                if (parent) parent.children.push(id);
+            }
+            
+            renderNode(node);
+            updateConnections();
+            return node;
+        }
+
+        function renderNode(node) {
+            const layer = document.getElementById('mindmap-layer');
+            const el = document.createElement('div');
+            el.className = `node ${node.isRoot ? 'root' : ''}`;
+            el.id = `node-${node.id}`;
+            el.style.left = `${node.x}px`;
+            el.style.top = `${node.y}px`;
+            el.innerHTML = `
+                <div class="node-actions">
+                    <button class="action-btn add" onclick="event.stopPropagation(); addChildNode(${node.id})" title="添加子节点">+</button>
+                    ${!node.isRoot ? `<button class="action-btn delete" onclick="event.stopPropagation(); deleteNode(${node.id})" title="删除节点">×</button>` : ''}
+                </div>
+                <span class="node-text">${escapeHtml(node.text)}</span>
+            `;
+            
+            // 事件绑定
+            el.addEventListener('mousedown', (e) => onNodeMouseDown(e, node.id));
+            el.addEventListener('dblclick', (e) => onNodeDoubleClick(e, node.id));
+            el.addEventListener('click', (e) => onNodeClick(e, node.id));
+            
+            layer.appendChild(el);
+        }
+
+        function updateNodeElement(id) {
+            const node = nodes.get(id);
+            const el = document.getElementById(`node-${id}`);
+            if (el && node) {
+                el.style.left = `${node.x}px`;
+                el.style.top = `${node.y}px`;
+                const textEl = el.querySelector('.node-text');
+                if (textEl) textEl.textContent = node.text;
+            }
+        }
+
+        function selectNode(id) {
+            if (selectedNodeId !== null) {
+                const prev = document.getElementById(`node-${selectedNodeId}`);
+                if (prev) prev.classList.remove('selected');
+            }
+            
+            selectedNodeId = id;
+            
+            if (id !== null) {
+                const curr = document.getElementById(`node-${id}`);
+                if (curr) curr.classList.add('selected');
+            }
+        }
+
+        function deleteNode(id = null) {
+            const targetId = id || selectedNodeId;
+            if (targetId === null) return;
+            
+            const node = nodes.get(targetId);
+            if (!node || node.isRoot) return; // 不能删除根节点
+            
+            // 递归删除子节点
+            function deleteRecursive(nid) {
+                const n = nodes.get(nid);
+                if (!n) return;
+                n.children.forEach(deleteRecursive);
+                
+                const el = document.getElementById(`node-${nid}`);
+                if (el) el.remove();
+                nodes.delete(nid);
+                
+                // 从父节点中移除
+                if (n.parentId !== null) {
+                    const parent = nodes.get(n.parentId);
+                    if (parent) {
+                        parent.children = parent.children.filter(cid => cid !== nid);
+                    }
+                }
+            }
+            
+            deleteRecursive(targetId);
+            
+            if (selectedNodeId === targetId) {
+                selectedNodeId = null;
+            }
+            updateConnections();
+        }
+
+        function addChildNode(parentId = null) {
+            const targetId = parentId || selectedNodeId;
+            if (targetId === null) {
+                // 如果没有选中节点，添加到根节点
+                const root = Array.from(nodes.values()).find(n => n.isRoot);
+                if (root) {
+                    addChildToNode(root.id);
+                }
+                return;
+            }
+            addChildToNode(targetId);
+        }
+
+        function addChildToNode(parentId) {
+            const parent = nodes.get(parentId);
+            if (!parent) return;
+            
+            // 计算新节点位置
+            const siblingCount = parent.children.length;
+            const angleStep = Math.PI / 4; // 45度
+            const baseAngle = -Math.PI / 2; // 从上方开始
+            const angle = baseAngle + (siblingCount - parent.children.length / 2) * angleStep;
+            const distance = 150;
+            
+            const x = parent.x + Math.cos(angle) * distance * (siblingCount % 2 === 0 ? 1 : -1) * (Math.floor(siblingCount / 2) + 1);
+            const y = parent.y + distance;
+            
+            const newNode = createNode(x, y, '新节点', parentId);
+            selectNode(newNode.id);
+            
+            // 自动进入编辑模式
+            setTimeout(() => editNode(newNode.id), 100);
+        }
+
+        function addSiblingNode() {
+            if (selectedNodeId === null) return;
+            const node = nodes.get(selectedNodeId);
+            if (!node || node.isRoot) {
+                addChildNode();
+                return;
+            }
+            addChildToNode(node.parentId);
+        }
+
+        function editNode(id) {
+            const node = nodes.get(id);
+            const el = document.getElementById(`node-${id}`);
+            if (!node || !el) return;
+            
+            const textEl = el.querySelector('.node-text');
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.value = node.text;
+            
+            input.addEventListener('blur', () => finishEdit(id, input.value));
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    input.blur();
+                }
+                if (e.key === 'Escape') {
+                    input.value = node.text;
+                    input.blur();
+                }
+            });
+            
+            textEl.innerHTML = '';
+            textEl.appendChild(input);
+            input.focus();
+            input.select();
+        }
+
+        function finishEdit(id, newText) {
+            const node = nodes.get(id);
+            if (!node) return;
+            
+            node.text = newText.trim() || '新节点';
+            updateNodeElement(id);
+        }
+
+        // ============ 连线绘制 ============
+        function updateConnections() {
+            const svg = document.getElementById('connections');
+            svg.innerHTML = '';
+            
+            nodes.forEach(node => {
+                if (node.parentId !== null) {
+                    const parent = nodes.get(node.parentId);
+                    if (parent) {
+                        drawConnection(svg, parent, node);
+                    }
+                }
+            });
+        }
+
+        function drawConnection(svg, parent, child) {
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            
+            const startX = parent.x + 50; // 近似中心
+            const startY = parent.y + 20;
+            const endX = child.x + 50;
+            const endY = child.y + 20;
+            
+            // 计算控制点（贝塞尔曲线）
+            const midY = (startY + endY) / 2;
+            const d = `M ${startX} ${startY} C ${startX} ${midY}, ${endX} ${midY}, ${endX} ${endY}`;
+            
+            path.setAttribute('d', d);
+            path.setAttribute('class', 'connection');
+            svg.appendChild(path);
+        }
+
+        // ============ 事件处理 ============
+        function onNodeMouseDown(e, id) {
+            e.stopPropagation();
+            isNodeDragging = true;
+            draggedNodeId = id;
+            dragOffsetX = e.clientX;
+            dragOffsetY = e.clientY;
+            selectNode(id);
+        }
+
+        function onNodeDoubleClick(e, id) {
+            e.stopPropagation();
+            editNode(id);
+        }
+
+        function onNodeClick(e, id) {
+            e.stopPropagation();
+            selectNode(id);
+        }
+
+        // 画布拖拽
+        document.getElementById('canvas-container').addEventListener('mousedown', (e) => {
+            if (e.target.id === 'canvas-container' || e.target.tagName === 'svg') {
+                isDragging = true;
+                lastMouseX = e.clientX;
+                lastMouseY = e.clientY;
+            }
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (isNodeDragging && draggedNodeId !== null) {
+                const dx = (e.clientX - dragOffsetX) / scale;
+                const dy = (e.clientY - dragOffsetY) / scale;
+                
+                const node = nodes.get(draggedNodeId);
+                if (node) {
+                    node.x += dx;
+                    node.y += dy;
+                    updateNodeElement(draggedNodeId);
+                    updateConnections();
+                }
+                
+                dragOffsetX = e.clientX;
+                dragOffsetY = e.clientY;
+            } else if (isDragging) {
+                translateX += e.clientX - lastMouseX;
+                translateY += e.clientY - lastMouseY;
+                lastMouseX = e.clientX;
+                lastMouseY = e.clientY;
+                updateTransform();
+            }
+        });
+
+        document.addEventListener('mouseup', () => {
+            isDragging = false;
+            isNodeDragging = false;
+            draggedNodeId = null;
+        });
+
+        // 滚轮缩放
+        document.getElementById('canvas-container').addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const delta = e.deltaY > 0 ? 0.9 : 1.1;
+            const newScale = Math.max(0.1, Math.min(3, scale * delta));
+            
+            // 以鼠标位置为中心缩放
+            const container = document.getElementById('canvas-container');
+            const rect = container.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+            
+            translateX = mouseX - (mouseX - translateX) * (newScale / scale);
+            translateY = mouseY - (mouseY - translateY) * (newScale / scale);
+            scale = newScale;
+            
+            updateTransform();
+        }, { passive: false });
+
+        // 键盘快捷键
+        document.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT') return;
+            
+            switch (e.key) {
+                case 'Tab':
+                    e.preventDefault();
+                    addChildNode();
+                    break;
+                case 'Enter':
+                    e.preventDefault();
+                    addSiblingNode();
+                    break;
+                case 'Delete':
+                case 'Backspace':
+                    e.preventDefault();
+                    deleteNode();
+                    break;
+                case 'Escape':
+                    selectNode(null);
+                    break;
+            }
+        });
+
+        // ============ 视图控制 ============
+        function updateTransform() {
+            const layer = document.getElementById('mindmap-layer');
+            layer.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+            
+            // SVG 也需要同步变换
+            const svg = document.getElementById('connections');
+            svg.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+        }
+
+        function zoomIn() {
+            scale = Math.min(3, scale * 1.2);
+            updateTransform();
+        }
+
+        function zoomOut() {
+            scale = Math.max(0.1, scale * 0.8);
+            updateTransform();
+        }
+
+        function resetZoom() {
+            scale = 1;
+            updateTransform();
+        }
+
+        function resetView() {
+            centerOnRoot();
+        }
+
+        function centerOnRoot() {
+            const root = Array.from(nodes.values()).find(n => n.isRoot);
+            if (root) {
+                const container = document.getElementById('canvas-container');
+                const centerX = container.clientWidth / 2;
+                const centerY = container.clientHeight / 3;
+                
+                scale = 1;
+                translateX = centerX - root.x - 60;
+                translateY = centerY - root.y - 25;
+                updateTransform();
+            }
+        }
+
+        // ============ 导出功能 ============
+        function toggleExportMenu() {
+            const menu = document.getElementById('exportMenu');
+            menu.classList.toggle('show');
+        }
+
+        // 点击其他地方关闭导出菜单
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('exportMenu');
+            if (!e.target.closest('.toolbar')) {
+                menu.classList.remove('show');
+            }
+        });
+
+        async function exportImage() {
+            const layer = document.getElementById('mindmap-layer');
+            const connections = document.getElementById('connections');
+            
+            // 临时移除变换以获取完整内容
+            const originalTransform = layer.style.transform;
+            const originalSvgTransform = connections.style.transform;
+            layer.style.transform = 'none';
+            connections.style.transform = 'none';
+            
+            // 计算边界框
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            nodes.forEach(node => {
+                minX = Math.min(minX, node.x);
+                minY = Math.min(minY, node.y);
+                maxX = Math.max(maxX, node.x + 120);
+                maxY = Math.max(maxY, node.y + 60);
+            });
+            
+            const padding = 50;
+            const width = maxX - minX + padding * 2;
+            const height = maxY - minY + padding * 2;
+            
+            // 创建临时容器
+            const tempContainer = document.createElement('div');
+            tempContainer.style.cssText = `
+                position: fixed;
+                left: ${minX - padding}px;
+                top: ${minY - padding}px;
+                width: ${width}px;
+                height: ${height}px;
+                background: #f8fafc;
+                z-index: -1;
+            `;
+            document.body.appendChild(tempContainer);
+            
+            // 克隆内容
+            const clonedLayer = layer.cloneNode(true);
+            const clonedSvg = connections.cloneNode(true);
+            clonedLayer.style.transform = `translate(${padding - minX}px, ${padding - minY}px)`;
+            clonedSvg.style.transform = `translate(${padding - minX}px, ${padding - minY}px)`;
+            tempContainer.appendChild(clonedSvg);
+            tempContainer.appendChild(clonedLayer);
+            
+            try {
+                const canvas = await html2canvas(tempContainer, {
+                    backgroundColor: '#f8fafc',
+                    scale: 2,
+                    logging: false
+                });
+                
+                const link = document.createElement('a');
+                link.download = `mindmap-${Date.now()}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            } finally {
+                document.body.removeChild(tempContainer);
+                layer.style.transform = originalTransform;
+                connections.style.transform = originalSvgTransform;
+            }
+        }
+
+        async function exportPDF() {
+            const { jsPDF } = window.jspdf;
+            
+            const layer = document.getElementById('mindmap-layer');
+            const connections = document.getElementById('connections');
+            
+            const originalTransform = layer.style.transform;
+            const originalSvgTransform = connections.style.transform;
+            layer.style.transform = 'none';
+            connections.style.transform = 'none';
+            
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            nodes.forEach(node => {
+                minX = Math.min(minX, node.x);
+                minY = Math.min(minY, node.y);
+                maxX = Math.max(maxX, node.x + 120);
+                maxY = Math.max(maxY, node.y + 60);
+            });
+            
+            const padding = 50;
+            const width = maxX - minX + padding * 2;
+            const height = maxY - minY + padding * 2;
+            
+            const tempContainer = document.createElement('div');
+            tempContainer.style.cssText = `
+                position: fixed;
+                left: ${minX - padding}px;
+                top: ${minY - padding}px;
+                width: ${width}px;
+                height: ${height}px;
+                background: #f8fafc;
+                z-index: -1;
+            `;
+            document.body.appendChild(tempContainer);
+            
+            const clonedLayer = layer.cloneNode(true);
+            const clonedSvg = connections.cloneNode(true);
+            clonedLayer.style.transform = `translate(${padding - minX}px, ${padding - minY}px)`;
+            clonedSvg.style.transform = `translate(${padding - minX}px, ${padding - minY}px)`;
+            tempContainer.appendChild(clonedSvg);
+            tempContainer.appendChild(clonedLayer);
+            
+            try {
+                const canvas = await html2canvas(tempContainer, {
+                    backgroundColor: '#f8fafc',
+                    scale: 2,
+                    logging: false
+                });
+                
+                const imgData = canvas.toDataURL('image/png');
+                
+                // 计算 PDF 尺寸
+                const pdfWidth = 210; // A4 宽度 (mm)
+                const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+                
+                const pdf = new jsPDF({
+                    orientation: pdfHeight > 297 ? 'portrait' : 'landscape',
+                    unit: 'mm',
+                    format: 'a4'
+                });
+                
+                const pageWidth = pdf.internal.pageSize.getWidth();
+                const pageHeight = pdf.internal.pageSize.getHeight();
+                
+                // 计算缩放以适应页面
+                const imgWidth = pdfWidth;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                
+                if (imgHeight > pageHeight - 20) {
+                    const scaledHeight = pageHeight - 20;
+                    const scaledWidth = (canvas.width * scaledHeight) / canvas.height;
+                    pdf.addImage(imgData, 'PNG', (pageWidth - scaledWidth) / 2, 10, scaledWidth, scaledHeight);
+                } else {
+                    pdf.addImage(imgData, 'PNG', (pageWidth - imgWidth) / 2, 10, imgWidth, imgHeight);
+                }
+                
+                pdf.save(`mindmap-${Date.now()}.pdf`);
+            } finally {
+                document.body.removeChild(tempContainer);
+                layer.style.transform = originalTransform;
+                connections.style.transform = originalSvgTransform;
+            }
+        }
+
+        // ============ 工具函数 ============
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // 启动
+        init();
+    </script>
+</body>
+</html>

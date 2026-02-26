@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理财计算器大全 - 专业金融计算工具</title>
+  <meta name="description" content="专业的理财计算器平台，提供房贷计算器、复利计算器、退休规划、投资收益率、税务计算等工具">
+  <meta name="keywords" content="理财计算器,房贷计算器,复利计算,退休规划,投资收益率,税务计算">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <span class="logo-icon">💰</span>
+        <span class="logo-text">理财计算器大全</span>
+      </div>
+      <nav class="nav">
+        <a href="#mortgage" class="nav-link">房贷</a>
+        <a href="#compound" class="nav-link">复利</a>
+        <a href="#retirement" class="nav-link">退休</a>
+        <a href="#investment" class="nav-link">投资</a>
+        <a href="#tax" class="nav-link">税务</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title">专业理财计算工具</h1>
+      <p class="hero-subtitle">房贷、复利、退休规划、投资收益、税务计算一站式解决</p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">5+</span>
+          <span class="stat-label">专业计算器</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">免费使用</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">24/7</span>
+          <span class="stat-label">随时可用</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top Ad Banner -->
+  <section class="ad-section">
+    <div class="container">
+      <div class="ad-banner">
+        <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="XXXXXXXXXX"
+           data-ad-format="horizontal"
+           data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({}); </script>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main">
+    <div class="container">
+      <!-- Calculator Cards Grid -->
+      <div class="calc-grid">
+        
+        <!-- 房贷计算器 -->
+        <div class="calc-card" id="mortgage">
+          <div class="calc-header">
+            <div class="calc-icon">🏠</div>
+            <h2 class="calc-title">房贷计算器</h2>
+            <p class="calc-desc">等额本息/等额本金还款计算</p>
+          </div>
+          <div class="calc-body">
+            <form id="mortgage-form" class="calc-form">
+              <div class="form-group">
+                <label class="form-label">贷款金额 (万元)</label>
+                <input type="number" name="loanAmount" class="form-input" placeholder="例如: 100" min="1" step="0.01" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">贷款期限 (年)</label>
+                  <select name="loanTerm" class="form-select">
+                    <option value="5">5年</option>
+                    <option value="10">10年</option>
+                    <option value="15">15年</option>
+                    <option value="20">20年</option>
+                    <option value="25">25年</option>
+                    <option value="30" selected>30年</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">年利率 (%)</label>
+                  <input type="number" name="interestRate" class="form-input" placeholder="3.5" step="0.01" value="3.5" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">还款方式</label>
+                <div class="radio-group">
+                  <label class="radio-label">
+                    <input type="radio" name="repaymentType" value="equal_payment" checked>
+                    <span>等额本息</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="repaymentType" value="equal_principal">
+                    <span>等额本金</span>
+                  </label>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">开始计算</button>
+            </form>
+            <div id="mortgage-result" class="result-panel" style="display: none;"></div>
+          </div>
+        </div>
+
+        <!-- 复利计算器 -->
+        <div class="calc-card" id="compound">
+          <div class="calc-header">
+            <div class="calc-icon">📈</div>
+            <h2 class="calc-title">复利计算器</h2>
+            <p class="calc-desc">财富增长复利效应计算</p>
+          </div>
+          <div class="calc-body">
+            <form id="compound-form" class="calc-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">初始金额 (元)</label>
+                  <input type="number" name="principal" class="form-input" placeholder="10000" min="0" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">每月定投 (元)</label>
+                  <input type="number" name="monthlyContribution" class="form-input" placeholder="1000" min="0" value="0">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">年化收益率 (%)</label>
+                  <input type="number" name="annualRate" class="form-input" placeholder="8" step="0.01" value="8" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">投资年限 (年)</label>
+                  <input type="number" name="years" class="form-input" placeholder="10" min="1" max="50" value="10" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">复利频率</label>
+                <select name="compoundFrequency" class="form-select">
+                  <option value="1">每年复利</option>
+                  <option value="4">每季度复利</option>
+                  <option value="12" selected>每月复利</option>
+                  <option value="365">每日复利</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">开始计算</button>
+            </form>
+            <div id="compound-result" class="result-panel" style="display: none;"></div>
+          </div>
+        </div>
+
+        <!-- 退休规划计算器 -->
+        <div class="calc-card" id="retirement">
+          <div class="calc-header">
+            <div class="calc-icon">🌴</div>
+            <h2 class="calc-title">退休规划计算器</h2>
+            <p class="calc-desc">提前规划舒适退休生活</p>
+          </div>
+          <div class="calc-body">
+            <form id="retirement-form" class="calc-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">当前年龄</label>
+                  <input type="number" name="currentAge" class="form-input" placeholder="30" min="18" max="70" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">计划退休年龄</label>
+                  <input type="number" name="retirementAge" class="form-input" placeholder="60" min="40" max="80" value="60" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">预期寿命</label>
+                  <input type="number" name="lifeExpectancy" class="form-input" placeholder="85" min="60" max="120" value="85" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">退休后月支出 (元)</label>
+                  <input type="number" name="monthlyExpense" class="form-input" placeholder="5000" min="0" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">现有储蓄 (元)</label>
+                  <input type="number" name="currentSavings" class="form-input" placeholder="100000" min="0" value="0">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">每月储蓄 (元)</label>
+                  <input type="number" name="monthlyContribution" class="form-input" placeholder="3000" min="0" value="0">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">预期年收益率 (%)</label>
+                  <input type="number" name="expectedReturn" class="form-input" placeholder="6" step="0.01" value="6" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">通胀率 (%)</label>
+                  <input type="number" name="inflationRate" class="form-input" placeholder="2.5" step="0.01" value="2.5" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">开始计算</button>
+            </form>
+            <div id="retirement-result" class="result-panel" style="display: none;"></div>
+          </div>
+        </div>
+
+        <!-- 投资收益率计算器 -->
+        <div class="calc-card" id="investment">
+          <div class="calc-header">
+            <div class="calc-icon">💹</div>
+            <h2 class="calc-title">投资收益率计算器</h2>
+            <p class="calc-desc">计算投资回报和年化收益</p>
+          </div>
+          <div class="calc-body">
+            <form id="investment-form" class="calc-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">初始投资金额 (元)</label>
+                  <input type="number" name="initialInvestment" class="form-input" placeholder="100000" min="0" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">当前价值 (元)</label>
+                  <input type="number" name="finalValue" class="form-input" placeholder="150000" min="0" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">投资年限 (年)</label>
+                  <input type="number" name="years" class="form-input" placeholder="5" min="0.1" step="0.1" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">累计分红 (元, 可选)</label>
+                  <input type="number" name="dividends" class="form-input" placeholder="5000" min="0" value="0">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">开始计算</button>
+            </form>
+            <div id="investment-result" class="result-panel" style="display: none;"></div>
+          </div>
+        </div>
+
+        <!-- 税务计算器 -->
+        <div class="calc-card" id="tax">
+          <div class="calc-header">
+            <div class="calc-icon">🧾</div>
+            <h2 class="calc-title">个人所得税计算器</h2>
+            <p class="calc-desc">2024年最新个税计算</p>
+          </div>
+          <div class="calc-body">
+            <form id="tax-form" class="calc-form">
+              <div class="form-group">
+                <label class="form-label">税前月收入 (元)</label>
+                <input type="number" name="income" class="form-input" placeholder="15000" min="0" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">社保公积金 (元/月)</label>
+                  <input type="number" name="insurance" class="form-input" placeholder="2000" min="0" value="0">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">专项附加扣除 (元/月)</label>
+                  <input type="number" name="specialDeductions" class="form-input" placeholder="2000" min="0" value="0">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">开始计算</button>
+            </form>
+            <div id="tax-result" class="result-panel" style="display: none;"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Side Ad -->
+      <div class="ad-section">
+        <div class="ad-banner">
+          <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="XXXXXXXXXX"
+             data-ad-format="horizontal"
+             data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({}); </script>
+        </div>
+      </div>
+
+      <!-- 金融推荐板块 -->
+      <section class="recommendations">
+        <h2 class="section-title">💼 精选金融产品推荐</h2>
+        <div class="product-grid">
+          <div class="product-card">
+            <div class="product-icon">🏦</div>
+            <h3>高收益储蓄账户</h3>
+            <p>年化收益最高3.5%，灵活存取</p>
+            <a href="#" class="product-link" target="_blank">立即开户 →</a>
+          </div>
+          <div class="product-card">
+            <div class="product-icon">📊</div>
+            <h3>指数基金定投</h3>
+            <p>低费率ETF，长期稳健增值</p>
+            <a href="#" class="product-link" target="_blank">开始定投 →</a>
+          </div>
+          <div class="product-card">
+            <div class="product-icon">🛡️</div>
+            <h3>重疾险保障</h3>
+            <p>全面保障，守护家庭财务安全</p>
+            <a href="#" class="product-link" target="_blank">了解详情 →</a>
+          </div>
+          <div class="product-card">
+            <div class="product-icon">💳</div>
+            <h3>低息信用贷款</h3>
+            <p>年化利率低至3.8%，快速审批</p>
+            <a href="#" class="product-link" target="_blank">申请贷款 →</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="logo-icon">💰</span>
+          <span class="logo-text">理财计算器大全</span>
+        </div>
+        <p class="footer-desc">专业的金融计算工具，助您做出明智的财务决策</p>
+        <div class="footer-links">
+          <a href="#" class="footer-link">关于我们</a>
+          <a href="#" class="footer-link">隐私政策</a>
+          <a href="#" class="footer-link">使用条款</a>
+          <a href="#" class="footer-link">联系我们</a>
+        </div>
+        <p class="footer-copyright">© 2024 理财计算器大全. 保留所有权利.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/calculators.js"></script>
+</body>
+</html>

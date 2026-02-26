@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>世界时钟工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 世界时钟工具</h1>
+            <p class="subtitle">多时区显示 · 时间转换 · 会议规划</p>
+        </header>
+
+        <!-- 多时区时钟显示 -->
+        <section class="clocks-section">
+            <h2>🕐 多时区时钟</h2>
+            <div class="clocks-grid" id="clocksGrid">
+                <!-- 时钟卡片将通过JS动态生成 -->
+            </div>
+            <div class="add-clock">
+                <select id="timezoneSelect">
+                    <option value="">选择时区...</option>
+                </select>
+                <button onclick="addClock()">添加时钟</button>
+            </div>
+        </section>
+
+        <!-- 时区转换 -->
+        <section class="converter-section">
+            <h2>🔄 时区转换</h2>
+            <div class="converter">
+                <div class="converter-row">
+                    <div class="converter-group">
+                        <label>源时间</label>
+                        <input type="datetime-local" id="sourceTime">
+                        <select id="sourceTimezone"></select>
+                    </div>
+                    <div class="converter-arrow">→</div>
+                    <div class="converter-group">
+                        <label>目标时间</label>
+                        <input type="datetime-local" id="targetTime" readonly>
+                        <select id="targetTimezone"></select>
+                    </div>
+                </div>
+                <button onclick="convertTime()" class="convert-btn">转换时间</button>
+            </div>
+        </section>
+
+        <!-- 会议时间规划 -->
+        <section class="meeting-section">
+            <h2>📅 会议时间规划</h2>
+            <div class="meeting-planner">
+                <div class="meeting-input">
+                    <label>选择会议时间</label>
+                    <input type="datetime-local" id="meetingTime">
+                    <select id="meetingBaseTimezone"></select>
+                </div>
+                <button onclick="planMeeting()" class="plan-btn">生成会议时间表</button>
+                <div class="meeting-results" id="meetingResults">
+                    <!-- 会议时间结果 -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>世界时钟工具 MVP | 端口 3527</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

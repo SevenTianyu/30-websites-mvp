@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>表单生成器 - 在线表单设计工具</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #f5f7fa; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 30px; text-align: center; }
+        .builder { display: grid; grid-template-columns: 250px 1fr 300px; gap: 20px; margin-top: 20px; }
+        .panel { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .tool-btn { width: 100%; padding: 12px; margin: 8px 0; border: 2px solid #e0e0e0; background: white; border-radius: 8px; cursor: pointer; }
+        .tool-btn:hover { border-color: #667eea; }
+        .field-item { background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 10px 0; border: 2px dashed #ddd; }
+        .preview-form { background: white; padding: 30px; border-radius: 12px; min-height: 400px; }
+        .form-input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 6px; }
+        .btn { padding: 12px 24px; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer; }
+        .btn-success { background: #10b981; }
+        @media (max-width: 1024px) { .builder { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📝 表单生成器</h1>
+        <p>拖拽式表单设计工具</p>
+    </header>
+
+    <div class="container">
+        <div class="builder">
+            <div class="panel">
+                <h3>字段类型</h3>
+                <button class="tool-btn" onclick="addField('text')">📄 文本框</button>
+                <button class="tool-btn" onclick="addField('email')">📧 邮箱</button>
+                <button class="tool-btn" onclick="addField('number')">🔢 数字</button>
+                <button class="tool-btn" onclick="addField('textarea')">📝 多行文本</button>
+                <button class="tool-btn" onclick="addField('select')">📋 下拉选择</button>
+                <button class="tool-btn" onclick="addField('checkbox')">☑️ 复选框</button>
+                <button class="tool-btn" onclick="addField('radio')">🔘 单选框</button>
+            </div>
+
+            <div class="panel">
+                <input type="text" id="formTitle" placeholder="表单标题" class="form-input" style="font-size: 1.2rem; font-weight: bold;">
+                <div id="formFields"></div>
+                
+                <div style="margin-top: 20px;">
+                    <button class="btn" onclick="saveForm()">💾 保存表单</button>
+                    <button class="btn btn-success" onclick="previewForm()" style="margin-left: 10px;">👁️ 预览</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>表单设置</h3>
+                <div id="formSettings">
+                    <p>添加字段开始设计表单...</p>
+                </div>
+                <div id="shareSection" style="display: none; margin-top: 20px;">
+                    <h4>分享链接</h4>
+                    <input type="text" id="shareUrl" class="form-input" readonly>
+                    <button class="btn" onclick="copyUrl()">复制链接</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let fields = [];
+        let currentFormId = null;
+
+        function addField(type) {
+            const field = { id: Date.now(), type, label: getLabel(type), required: false };
+            fields.push(field);
+            renderFields();
+        }
+
+        function getLabel(type) {
+            const labels = { text: '文本', email: '邮箱', number: '数字', textarea: '多行文本', select: '下拉选择', checkbox: '复选框', radio: '单选框' };
+            return labels[type] || '字段';
+        }
+
+        function renderFields() {
+            const container = document.getElementById('formFields');
+            container.innerHTML = fields.map((f, i) => `
+                <div class="field-item">
+                    <input type="text" value="${f.label}" onchange="updateLabel(${i}, this.value)" class="form-input" style="width: 70%; display: inline-block;">
+                    <button onclick="removeField(${i})" style="float: right; background: #ef4444; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer;">删除</button>
+                    <label style="display: block; margin-top: 10px;">
+                        <input type="checkbox" ${f.required ? 'checked' : ''} onchange="toggleRequired(${i})"> 必填
+                    </label>
+                </div>
+            `).join('');
+        }
+
+        function updateLabel(index, value) {
+            fields[index].label = value;
+        }
+
+        function toggleRequired(index) {
+            fields[index].required = !fields[index].required;
+        }
+
+        function removeField(index) {
+            fields.splice(index, 1);
+            renderFields();
+        }
+
+        async function saveForm() {
+            const title = document.getElementById('formTitle').value || '未命名表单';
+            const res = await fetch('/api/forms', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title, fields })
+            });
+            const data = await res.json();
+            currentFormId = data.formId;
+            document.getElementById('shareUrl').value = data.shareUrl;
+            document.getElementById('shareSection').style.display = 'block';
+            alert('表单已保存！');
+        }
+
+        function previewForm() {
+            if (!currentFormId) {
+                alert('请先保存表单');
+                return;
+            }
+            window.open(`/form/${currentFormId}`, '_blank');
+        }
+
+        function copyUrl() {
+            const url = document.getElementById('shareUrl');
+            url.select();
+            document.execCommand('copy');
+            alert('链接已复制！');
+        }
+    </script>
+</body>
+</html>

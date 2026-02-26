@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>正则表达式测试工具</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #0f172a; color: white; min-height: 100vh; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 { text-align: center; margin-bottom: 30px; }
+        .panel { background: #1e293b; padding: 25px; border-radius: 15px; margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; }
+        input, textarea, select { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 1rem; }
+        textarea { min-height: 120px; resize: vertical; }
+        button { padding: 12px 30px; background: #10b981; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem; }
+        .matches { margin-top: 20px; }
+        .match-item { background: #334155; padding: 10px; border-radius: 6px; margin: 5px 0; font-family: monospace; }
+        .preset-item { padding: 15px; background: #334155; border-radius: 8px; margin: 10px 0; cursor: pointer; }
+        .preset-item:hover { background: #475569; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 正则表达式测试工具</h1>
+        
+        <div class="panel">
+            <label>正则表达式</label>
+            <input type="text" id="pattern" placeholder="输入正则表达式，如: ^[a-zA-Z0-9]+$">
+            <div style="margin-top: 10px;">
+                <label>测试文本</label>
+                <textarea id="text" placeholder="输入要测试的文本..."></textarea>
+            </div>
+            <div style="margin-top: 15px;">
+                <button onclick="testRegex()">测试匹配</button>
+            </div>
+            <div class="matches" id="results"></div>
+        </div>
+        
+        <div class="panel">
+            <h3>常用正则表达式</h3>
+            <div id="presets"></div>
+        </div>
+    </div>
+
+    <script>
+        async function testRegex() {
+            const pattern = document.getElementById('pattern').value;
+            const text = document.getElementById('text').value;
+            
+            const res = await fetch('/api/test', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ pattern, text })
+            });
+            const data = await res.json();
+            
+            if (data.success) {
+                document.getElementById('results').innerHTML = `
+                    <p>找到 ${data.matchCount} 个匹配：</p>
+                    ${data.matches.map(m => `<div class="match-item">${m}</div>`).join('')}
+                `;
+            } else {
+                document.getElementById('results').innerHTML = `<p style="color:#ef4444;">错误: ${data.error}</p>`;
+            }
+        }
+        
+        async function loadPresets() {
+            const res = await fetch('/api/presets');
+            const data = await res.json();
+            
+            document.getElementById('presets').innerHTML = data.presets.map(p => `
+                <div class="preset-item" onclick="usePreset('${p.pattern}')">
+                    <strong>${p.name}</strong>
+                    <div style="color:#94a3b8;font-size:0.9rem;">${p.description}</div>
+                    <code style="background:#0f172a;padding:4px 8px;border-radius:4px;display:inline-block;margin-top:5px;">${p.pattern}</code>
+                </div>
+            `).join('');
+        }
+        
+        function usePreset(pattern) {
+            document.getElementById('pattern').value = pattern;
+        }
+        
+        loadPresets();
+    </script>
+</body>
+</html>

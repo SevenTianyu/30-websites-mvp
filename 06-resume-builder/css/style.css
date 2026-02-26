@@ -1,0 +1,927 @@
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary-color: #6b7280;
+    --background: #f8fafc;
+    --card-bg: #ffffff;
+    --border-color: #e2e8f0;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --success: #10b981;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--background);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 头部导航 */
+.header {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-icon {
+    font-size: 1.5rem;
+}
+
+.logo-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.header-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    border: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--background);
+    color: var(--text-primary);
+}
+
+.btn-ai {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.btn-ai:hover {
+    opacity: 0.9;
+}
+
+.btn-add {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    border: 1px dashed var(--border-color);
+    background: transparent;
+    color: var(--primary-color);
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-add:hover {
+    border-color: var(--primary-color);
+    background: rgba(79, 70, 229, 0.1);
+}
+
+/* 主内容区 */
+.main-content {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+/* 左侧面板 */
+.editor-panel {
+    width: 400px;
+    background: var(--card-bg);
+    border-right: 1px solid var(--border-color);
+    overflow-y: auto;
+    padding: 1.5rem;
+    max-height: calc(100vh - 65px);
+}
+
+.panel-section {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.panel-section:last-child {
+    border-bottom: none;
+}
+
+.panel-section h3 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.section-header h3 {
+    margin-bottom: 0;
+}
+
+/* 模板选择器 */
+.template-selector {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.template-card {
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.template-card:hover {
+    transform: translateY(-2px);
+}
+
+.template-card.active .template-preview {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+.template-preview {
+    width: 100%;
+    height: 80px;
+    border: 2px solid var(--border-color);
+    border-radius: 0.5rem;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+    display: flex;
+    transition: all 0.2s;
+}
+
+.template-card span {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.template-card.active span {
+    color: var(--primary-color);
+}
+
+/* 现代模板预览 */
+.modern-preview {
+    flex-direction: row;
+}
+
+.modern-preview .preview-sidebar {
+    width: 30%;
+    background: #2c3e50;
+}
+
+.modern-preview .preview-content {
+    flex: 1;
+    background: #ffffff;
+}
+
+/* 经典模板预览 */
+.classic-preview {
+    flex-direction: column;
+}
+
+.classic-preview .preview-header {
+    height: 25%;
+    background: #1a365d;
+}
+
+.classic-preview .preview-body {
+    flex: 1;
+    background: #ffffff;
+}
+
+/* 创意模板预览 */
+.creative-preview {
+    flex-direction: column;
+}
+
+.creative-preview .preview-accent {
+    height: 20%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.creative-preview .preview-main {
+    flex: 1;
+    background: #ffffff;
+}
+
+/* 表单样式 */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+/* 动态列表 */
+.dynamic-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.list-item {
+    background: var(--background);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.list-item-content {
+    flex: 1;
+}
+
+.list-item-title {
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+}
+
+.list-item-subtitle {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 0.125rem;
+}
+
+.list-item-actions {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.btn-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    border: none;
+    background: transparent;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-icon:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text-primary);
+}
+
+.btn-icon.delete:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+/* 技能列表 */
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skill-tag {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: var(--background);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+}
+
+.skill-tag button {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.875rem;
+    line-height: 1;
+    padding: 0;
+}
+
+/* AI 建议区域 */
+.ai-section {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+    border-radius: 0.75rem;
+    padding: 1rem !important;
+    border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+.ai-suggestions {
+    margin-top: 0.75rem;
+    display: none;
+}
+
+.ai-suggestions.show {
+    display: block;
+}
+
+.ai-suggestion-item {
+    background: var(--card-bg);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    border-left: 3px solid var(--primary-color);
+}
+
+.ai-suggestion-item:last-child {
+    margin-bottom: 0;
+}
+
+.ai-loading {
+    text-align: center;
+    padding: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+/* 右侧面板 - 预览 */
+.preview-panel {
+    flex: 1;
+    background: #e2e8f0;
+    overflow-y: auto;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.preview-container {
+    box-shadow: var(--shadow-lg);
+}
+
+/* 简历预览样式 - A4尺寸 */
+.resume {
+    width: 210mm;
+    min-height: 297mm;
+    background: white;
+    padding: 2rem;
+    margin: 0 auto;
+}
+
+/* ================== 现代模板 ================== */
+.resume-modern {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 2rem;
+    padding: 0;
+}
+
+.resume-modern .resume-sidebar {
+    background: #2c3e50;
+    color: white;
+    padding: 2rem 1.5rem;
+    min-height: 297mm;
+}
+
+.resume-modern .resume-main {
+    padding: 2rem 1.5rem 2rem 0;
+}
+
+.resume-modern .resume-name {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.resume-modern .resume-title {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 2rem;
+}
+
+.resume-modern .resume-section-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.resume-modern .resume-main .resume-section-title {
+    color: #2c3e50;
+    border-bottom-color: #2c3e50;
+}
+
+.resume-modern .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    margin-bottom: 0.75rem;
+    color: rgba(255, 255, 255, 0.9);
+    word-break: break-all;
+}
+
+.resume-modern .contact-icon {
+    width: 1.25rem;
+    text-align: center;
+}
+
+.resume-modern .skill-item {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.8125rem;
+    margin: 0.25rem 0.25rem 0.25rem 0;
+}
+
+.resume-modern .summary-text {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: #4a5568;
+}
+
+.resume-modern .experience-item,
+.resume-modern .education-item {
+    margin-bottom: 1.5rem;
+}
+
+.resume-modern .experience-header,
+.resume-modern .education-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.25rem;
+}
+
+.resume-modern .experience-title,
+.resume-modern .education-title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #2c3e50;
+}
+
+.resume-modern .experience-company,
+.resume-modern .education-school {
+    font-size: 0.875rem;
+    color: #4a5568;
+}
+
+.resume-modern .experience-date,
+.resume-modern .education-date {
+    font-size: 0.8125rem;
+    color: #718096;
+}
+
+.resume-modern .experience-description {
+    font-size: 0.8125rem;
+    color: #4a5568;
+    line-height: 1.6;
+    margin-top: 0.5rem;
+}
+
+/* ================== 经典模板 ================== */
+.resume-classic {
+    padding: 0;
+}
+
+.resume-classic .resume-header {
+    background: #1a365d;
+    color: white;
+    padding: 2.5rem;
+    text-align: center;
+}
+
+.resume-classic .resume-name {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+}
+
+.resume-classic .resume-title {
+    font-size: 1.125rem;
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+}
+
+.resume-classic .resume-contact {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.8125rem;
+    opacity: 0.8;
+}
+
+.resume-classic .resume-body {
+    padding: 2rem 2.5rem;
+}
+
+.resume-classic .resume-section {
+    margin-bottom: 2rem;
+}
+
+.resume-classic .resume-section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1a365d;
+    border-bottom: 2px solid #1a365d;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.resume-classic .summary-text {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: #4a5568;
+}
+
+.resume-classic .experience-item,
+.resume-classic .education-item {
+    margin-bottom: 1.5rem;
+}
+
+.resume-classic .experience-header,
+.resume-classic .education-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.resume-classic .experience-title,
+.resume-classic .education-title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #1a365d;
+}
+
+.resume-classic .experience-company,
+.resume-classic .education-school {
+    font-size: 0.875rem;
+    color: #4a5568;
+}
+
+.resume-classic .experience-date,
+.resume-classic .education-date {
+    font-size: 0.8125rem;
+    color: #718096;
+}
+
+.resume-classic .experience-description {
+    font-size: 0.8125rem;
+    color: #4a5568;
+    line-height: 1.6;
+    margin-top: 0.5rem;
+}
+
+.resume-classic .skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.resume-classic .skill-item {
+    background: #e2e8f0;
+    padding: 0.375rem 1rem;
+    border-radius: 0.25rem;
+    font-size: 0.8125rem;
+    color: #2d3748;
+}
+
+/* ================== 创意模板 ================== */
+.resume-creative {
+    padding: 0;
+    position: relative;
+}
+
+.resume-creative .resume-accent {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    height: 200px;
+    position: relative;
+}
+
+.resume-creative .resume-accent::after {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: white;
+    transform: skewY(-3deg);
+}
+
+.resume-creative .resume-header {
+    padding: 0 2.5rem;
+    position: relative;
+    z-index: 1;
+    margin-top: -100px;
+    margin-bottom: 2rem;
+}
+
+.resume-creative .resume-name {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 0.25rem;
+}
+
+.resume-creative .resume-title {
+    font-size: 1.125rem;
+    color: #667eea;
+    font-weight: 500;
+}
+
+.resume-creative .resume-contact {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    font-size: 0.8125rem;
+    color: #64748b;
+}
+
+.resume-creative .resume-body {
+    padding: 0 2.5rem 2.5rem;
+}
+
+.resume-creative .resume-section {
+    margin-bottom: 2rem;
+}
+
+.resume-creative .resume-section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #764ba2;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.resume-creative .resume-section-title::before {
+    content: '';
+    width: 4px;
+    height: 1.25rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 2px;
+}
+
+.resume-creative .summary-text {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: #4a5568;
+}
+
+.resume-creative .experience-grid,
+.resume-creative .education-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.resume-creative .experience-item,
+.resume-creative .education-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 1rem;
+}
+
+.resume-creative .experience-date,
+.resume-creative .education-date {
+    font-size: 0.8125rem;
+    color: #667eea;
+    font-weight: 500;
+}
+
+.resume-creative .experience-content h4,
+.resume-creative .education-content h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.125rem;
+}
+
+.resume-creative .experience-content .company,
+.resume-creative .education-content .school {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+}
+
+.resume-creative .experience-description {
+    font-size: 0.8125rem;
+    color: #4a5568;
+    line-height: 1.6;
+}
+
+.resume-creative .skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.resume-creative .skill-item {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    color: #667eea;
+    padding: 0.375rem 1rem;
+    border-radius: 1rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+/* 弹窗样式 */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    width: 90%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-content h3 {
+    margin-bottom: 1rem;
+    font-size: 1.125rem;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+/* 滚动条样式 */
+.editor-panel::-webkit-scrollbar,
+.preview-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.editor-panel::-webkit-scrollbar-track,
+.preview-panel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.editor-panel::-webkit-scrollbar-thumb,
+.preview-panel::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.editor-panel::-webkit-scrollbar-thumb:hover,
+.preview-panel::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* 响应式 */
+@media (max-width: 1200px) {
+    .main-content {
+        flex-direction: column;
+    }
+    
+    .editor-panel {
+        width: 100%;
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    
+    .resume {
+        width: 100%;
+        min-height: auto;
+    }
+}
+
+@media print {
+    .editor-panel,
+    .header {
+        display: none !important;
+    }
+    
+    .preview-panel {
+        padding: 0;
+        background: white;
+    }
+    
+    .resume {
+        box-shadow: none;
+        margin: 0;
+        width: 100%;
+    }
+}

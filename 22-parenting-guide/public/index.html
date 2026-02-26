@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>育儿知识库 - 新手父母的育儿指南</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8f9fa; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        header { background: linear-gradient(135deg, #ff6b9d, #c44569); color: white; padding: 60px 0; text-align: center; }
+        header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .articles { padding: 40px 0; }
+        .article-card { background: white; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .article-card h2 { color: #333; margin-bottom: 10px; }
+        .article-card p { color: #666; line-height: 1.6; }
+        .tag { display: inline-block; background: #ff6b9d; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; margin-right: 8px; }
+        footer { background: #333; color: white; text-align: center; padding: 30px 0; margin-top: 60px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>👶 育儿知识库</h1>
+            <p>为新手父母提供专业的育儿指南</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="articles" id="articles">
+            <!-- 由JS加载 -->
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2024 育儿知识库 - 专业育儿指南</p>
+    </footer>
+
+    <script>
+        async function loadArticles() {
+            const res = await fetch('/api/articles');
+            const data = await res.json();
+            const container = document.getElementById('articles');
+            container.innerHTML = data.articles.map(a => `
+                <div class="article-card">
+                    <span class="tag">${a.category}</span>
+                    <span class="tag" style="background:#666;">${a.ageGroup}</span>
+                    <h2>${a.title}</h2>
+                    <p>${a.summary}</p>
+                </div>
+            `).join('');
+        }
+        loadArticles();
+    </script>
+</body>
+</html>

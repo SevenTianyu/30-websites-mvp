@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社交媒体排期工具</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-calendar-alt"></i>
+                <span>社交排期</span>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-item active" data-page="calendar">
+                    <i class="fas fa-calendar"></i>
+                    <span>内容日历</span>
+                </a>
+                <a href="#" class="nav-item" data-page="accounts">
+                    <i class="fas fa-user-circle"></i>
+                    <span>账号管理</span>
+                </a>
+                <a href="#" class="nav-item" data-page="schedules">
+                    <i class="fas fa-list"></i>
+                    <span>排期列表</span>
+                </a>
+                <a href="#" class="nav-item" data-page="history">
+                    <i class="fas fa-history"></i>
+                    <span>发布历史</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="stat-accounts">0</span>
+                        <span class="stat-label">账号</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="stat-pending">0</span>
+                        <span class="stat-label">待发布</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main">
+            <!-- 页面头部 -->
+            <header class="header">
+                <h1 class="page-title" id="page-title">内容日历</h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="btn-add-schedule">
+                        <i class="fas fa-plus"></i>
+                        新建排期
+                    </button>
+                </div>
+            </header>
+
+            <!-- 页面内容 -->
+            <div class="content" id="content">
+                <!-- 日历页面 -->
+                <div class="page active" id="page-calendar">
+                    <div class="calendar-header">
+                        <button class="btn-icon" id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                        <h2 id="calendar-month">2024年1月</h2>
+                        <button class="btn-icon" id="next-month"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="calendar-weekdays">
+                            <div>日</div>
+                            <div>一</div>
+                            <div>二</div>
+                            <div>三</div>
+                            <div>四</div>
+                            <div>五</div>
+                            <div>六</div>
+                        </div>
+                        <div class="calendar-days" id="calendar-days"></div>
+                    </div>
+                </div>
+
+                <!-- 账号管理页面 -->
+                <div class="page" id="page-accounts">
+                    <div class="accounts-grid" id="accounts-grid"></div>
+                </div>
+
+                <!-- 排期列表页面 -->
+                <div class="page" id="page-schedules">
+                    <div class="schedules-list" id="schedules-list"></div>
+                </div>
+
+                <!-- 发布历史页面 -->
+                <div class="page" id="page-history">
+                    <div class="history-list" id="history-list"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 添加排期弹窗 -->
+    <div class="modal" id="modal-schedule">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>新建排期</h3>
+                <button class="btn-close" id="close-schedule-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="form-schedule">
+                <div class="form-group">
+                    <label>发布账号</label>
+                    <select id="schedule-account" required></select>
+                </div>
+                <div class="form-group">
+                    <label>发布平台</label>
+                    <div class="platform-select" id="schedule-platforms">
+                        <label><input type="checkbox" value="weibo"> 微博</label>
+                        <label><input type="checkbox" value="wechat"> 微信公众号</label>
+                        <label><input type="checkbox" value="douyin"> 抖音</label>
+                        <label><input type="checkbox" value="xiaohongshu"> 小红书</label>
+                        <label><input type="checkbox" value="twitter"> Twitter</label>
+                        <label><input type="checkbox" value="facebook"> Facebook</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>发布时间</label>
+                    <input type="datetime-local" id="schedule-time" required>
+                </div>
+                <div class="form-group">
+                    <label>内容</label>
+                    <textarea id="schedule-content" rows="5" placeholder="输入要发布的内容..." required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="btn-publish-now">立即发布</button>
+                    <button type="submit" class="btn btn-primary">保存排期</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 添加账号弹窗 -->
+    <div class="modal" id="modal-account">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>添加账号</h3>
+                <button class="btn-close" id="close-account-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="form-account">
+                <div class="form-group">
+                    <label>平台</label>
+                    <select id="account-platform" required>
+                        <option value="weibo">微博</option>
+                        <option value="wechat">微信公众号</option>
+                        <option value="douyin">抖音</option>
+                        <option value="xiaohongshu">小红书</option>
+                        <option value="twitter">Twitter</option>
+                        <option value="facebook">Facebook</option>
+                        <option value="instagram">Instagram</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>账号名称</label>
+                    <input type="text" id="account-name" placeholder="例如：我的品牌账号" required>
+                </div>
+                <div class="form-group"
+                    <label>Access Token</label>
+                    <input type="text" id="account-token" placeholder="平台的访问令牌">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="close-account-btn">取消</button>
+                    <button type="submit" class="btn btn-primary">添加</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

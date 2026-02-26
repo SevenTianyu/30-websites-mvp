@@ -1,0 +1,23 @@
+{
+  "name": "unit-converter",
+  "version": "1.0.0",
+  "description": "多功能单位换算器 - 支持长度、重量、温度、面积、体积、速度、数字存储",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "unit-converter",
+    "单位换算",
+    "calculator",
+    "长度",
+    "重量",
+    "温度"
+  ],
+  "author": "Unit Converter Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>密码生成器 | Password Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 密码生成器</h1>
+            <p class="subtitle">安全、强大、易记的密码生成工具</p>
+        </header>
+
+        <main>
+            <!-- 密码显示区域 -->
+            <div class="password-display-section">
+                <div class="password-box">
+                    <input type="text" id="passwordOutput" readonly placeholder="点击生成密码">
+                    <button class="copy-btn" id="copyBtn" title="复制密码">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="strength-indicator" id="strengthIndicator">
+                    <div class="strength-bar">
+                        <div class="strength-fill" id="strengthFill"></div>
+                    </div>
+                    <span class="strength-text" id="strengthText">强度: -</span>
+                </div>
+            </div>
+
+            <!-- 标签页切换 -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="random">随机密码</button>
+                <button class="tab-btn" data-tab="memorable">易记密码</button>
+            </div>
+
+            <!-- 随机密码设置 -->
+            <div class="tab-content active" id="randomTab">
+                <div class="settings-card">
+                    <div class="setting-row">
+                        <label>密码长度</label>
+                        <div class="length-control">
+                            <input type="range" id="lengthSlider" min="4" max="64" value="16">
+                            <span class="length-value" id="lengthValue">16</span>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="uppercase" checked>
+                            <span class="checkmark"></span>
+                            <span class="label-text">大写字母 (A-Z)</span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="lowercase" checked>
+                            <span class="checkmark"></span>
+                            <span class="label-text">小写字母 (a-z)</span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="numbers" checked>
+                            <span class="checkmark"></span>
+                            <span class="label-text">数字 (0-9)</span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="symbols">
+                            <span class="checkmark"></span>
+                            <span class="label-text">特殊符号 (!@#$%^&*)</span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="excludeSimilar">
+                            <span class="checkmark"></span>
+                            <span class="label-text">排除易混淆字符 (0, O, l, 1, I)</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 易记密码设置 -->
+            <div class="tab-content" id="memorableTab">
+                <div class="settings-card">
+                    <div class="setting-row">
+                        <label>单词数量</label>
+                        <div class="length-control">
+                            <input type="range" id="wordCountSlider" min="2" max="6" value="3">
+                            <span class="length-value" id="wordCountValue">3</span>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="addNumbers" checked>
+                            <span class="checkmark"></span>
+                            <span class="label-text">添加数字</span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="addSymbols" checked>
+                            <span class="checkmark"></span>
+                            <span class="label-text">添加分隔符</span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="capitalizeWords" checked>
+                            <span class="checkmark"></span>
+                            <span class="label-text">首字母大写</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 生成按钮 -->
+            <button class="generate-btn" id="generateBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+                生成密码
+            </button>
+
+            <!-- 历史记录 -->
+            <div class="history-section">
+                <h3>📋 历史记录</h3>
+                <div class="history-list" id="historyList">
+                    <p class="empty-history">暂无历史记录</p>
+                </div>
+                <button class="clear-history" id="clearHistory">清空历史</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>本地密码生成器 • 密码不会上传到服务器</p>
+        </footer>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

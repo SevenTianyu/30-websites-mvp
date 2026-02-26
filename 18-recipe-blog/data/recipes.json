@@ -1,0 +1,461 @@
+[
+  {
+    "id": 1,
+    "title": "红烧肉",
+    "category": "家常菜",
+    "cuisine": "中式",
+    "difficulty": "中等",
+    "time": "90分钟",
+    "servings": 4,
+    "image": "https://images.unsplash.com/photo-1543339308-43e59d6b73a6?w=800",
+    "description": "肥而不腻，入口即化的经典家常菜",
+    "ingredients": [
+      {"name": "五花肉", "amount": "500g"},
+      {"name": "冰糖", "amount": "30g"},
+      {"name": "生抽", "amount": "2勺"},
+      {"name": "老抽", "amount": "1勺"},
+      {"name": "料酒", "amount": "2勺"},
+      {"name": "葱", "amount": "3根"},
+      {"name": "姜", "amount": "5片"},
+      {"name": "八角", "amount": "2个"}
+    ],
+    "steps": [
+      "五花肉切块，冷水下锅焯水去血沫",
+      "锅中放少许油，放入冰糖小火炒至融化起泡",
+      "放入五花肉翻炒上色",
+      "加入料酒、生抽、老抽翻炒均匀",
+      "加入没过肉的开水，放入葱姜八角",
+      "大火烧开后转小火炖煮60分钟",
+      "最后大火收汁即可"
+    ],
+    "nutrition": {
+      "calories": 320,
+      "protein": 18,
+      "carbs": 8,
+      "fat": 24
+    },
+    "tags": ["猪肉", "传统菜", "下饭菜"],
+    "rating": 4.8,
+    "reviews": 1256
+  },
+  {
+    "id": 2,
+    "title": "麻婆豆腐",
+    "category": "川菜",
+    "cuisine": "中式",
+    "difficulty": "简单",
+    "time": "20分钟",
+    "servings": 3,
+    "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800",
+    "description": "麻辣鲜香，下饭神器",
+    "ingredients": [
+      {"name": "嫩豆腐", "amount": "400g"},
+      {"name": "猪肉末", "amount": "100g"},
+      {"name": "豆瓣酱", "amount": "1.5勺"},
+      {"name": "花椒粉", "amount": "1茶匙"},
+      {"name": "生抽", "amount": "1勺"},
+      {"name": "蒜末", "amount": "3瓣"},
+      {"name": "葱花", "amount": "适量"}
+    ],
+    "steps": [
+      "豆腐切块，用淡盐水浸泡10分钟",
+      "锅中热油，放入肉末炒至变色",
+      "加入豆瓣酱炒出红油",
+      "加入蒜末炒香",
+      "加入适量清水，放入豆腐",
+      "加入生抽调味，轻轻推动豆腐",
+      "勾芡收汁，撒上花椒粉和葱花"
+    ],
+    "nutrition": {
+      "calories": 180,
+      "protein": 12,
+      "carbs": 6,
+      "fat": 12
+    },
+    "tags": ["豆腐", "川菜", "素食"],
+    "rating": 4.7,
+    "reviews": 892
+  },
+  {
+    "id": 3,
+    "title": "宫保鸡丁",
+    "category": "川菜",
+    "cuisine": "中式",
+    "difficulty": "中等",
+    "time": "30分钟",
+    "servings": 3,
+    "image": "https://images.unsplash.com/photo-1525755662778-989d0524087e?w=800",
+    "description": "鸡肉嫩滑，花生香脆，经典川菜",
+    "ingredients": [
+      {"name": "鸡胸肉", "amount": "300g"},
+      {"name": "花生米", "amount": "50g"},
+      {"name": "干辣椒", "amount": "10个"},
+      {"name": "花椒", "amount": "1茶匙"},
+      {"name": "葱", "amount": "3根"},
+      {"name": "姜蒜末", "amount": "适量"},
+      {"name": "生抽", "amount": "2勺"},
+      {"name": "醋", "amount": "1勺"},
+      {"name": "白糖", "amount": "1勺"}
+    ],
+    "steps": [
+      "鸡肉切丁，用料酒、生抽、淀粉腌制15分钟",
+      "花生米炸至金黄酥脆",
+      "调好酱汁：生抽、醋、糖、淀粉、水混合",
+      "锅中热油，放入鸡丁滑炒至变色盛出",
+      "锅中留底油，爆香干辣椒和花椒",
+      "放入葱姜蒜炒香",
+      "倒入鸡丁和酱汁快速翻炒",
+      "最后加入花生米拌匀即可"
+    ],
+    "nutrition": {
+      "calories": 280,
+      "protein": 26,
+      "carbs": 12,
+      "fat": 14
+    },
+    "tags": ["鸡肉", "川菜", "经典菜"],
+    "rating": 4.9,
+    "reviews": 1567
+  },
+  {
+    "id": 4,
+    "title": "番茄鸡蛋面",
+    "category": "面食",
+    "cuisine": "中式",
+    "difficulty": "简单",
+    "time": "15分钟",
+    "servings": 2,
+    "image": "https://images.unsplash.com/photo-1552611052-33e04de081de?w=800",
+    "description": "酸甜开胃，快手面食",
+    "ingredients": [
+      {"name": "面条", "amount": "200g"},
+      {"name": "番茄", "amount": "2个"},
+      {"name": "鸡蛋", "amount": "2个"},
+      {"name": "葱", "amount": "2根"},
+      {"name": "生抽", "amount": "1勺"},
+      {"name": "盐", "amount": "适量"},
+      {"name": "糖", "amount": "少许"}
+    ],
+    "steps": [
+      "番茄切块，鸡蛋打散",
+      "锅中热油，倒入蛋液炒散盛出",
+      "锅中再放油，放入番茄翻炒出汁",
+      "加入适量清水煮开",
+      "放入面条煮熟",
+      "倒入炒好的鸡蛋",
+      "调味后即可出锅"
+    ],
+    "nutrition": {
+      "calories": 350,
+      "protein": 14,
+      "carbs": 52,
+      "fat": 10
+    },
+    "tags": ["面食", "快手菜", "早餐"],
+    "rating": 4.6,
+    "reviews": 723
+  },
+  {
+    "id": 5,
+    "title": "清蒸鲈鱼",
+    "category": "海鲜",
+    "cuisine": "中式",
+    "difficulty": "中等",
+    "time": "25分钟",
+    "servings": 3,
+    "image": "https://images.unsplash.com/photo-1534939561126-855b8675edd7?w=800",
+    "description": "鲜嫩可口，营养丰富",
+    "ingredients": [
+      {"name": "鲈鱼", "amount": "1条(约500g)"},
+      {"name": "葱", "amount": "3根"},
+      {"name": "姜", "amount": "1块"},
+      {"name": "红椒", "amount": "半个"},
+      {"name": "蒸鱼豉油", "amount": "2勺"},
+      {"name": "料酒", "amount": "1勺"},
+      {"name": "食用油", "amount": "2勺"}
+    ],
+    "steps": [
+      "鲈鱼清洗干净，两面划几刀",
+      "用料酒和盐腌制10分钟",
+      "盘底铺姜片葱段，放上鱼",
+      "水开后蒸8-10分钟",
+      "倒掉蒸出的汤汁",
+      "铺上葱丝红椒丝",
+      "淋上蒸鱼豉油",
+      "浇上热油激发出香味"
+    ],
+    "nutrition": {
+      "calories": 150,
+      "protein": 28,
+      "carbs": 2,
+      "fat": 4
+    },
+    "tags": ["鱼", "海鲜", "健康菜"],
+    "rating": 4.8,
+    "reviews": 634
+  },
+  {
+    "id": 6,
+    "title": "可乐鸡翅",
+    "category": "家常菜",
+    "cuisine": "中式",
+    "difficulty": "简单",
+    "time": "35分钟",
+    "servings": 3,
+    "image": "https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=800",
+    "description": "色泽红亮，甜中带咸",
+    "ingredients": [
+      {"name": "鸡翅中", "amount": "10个"},
+      {"name": "可乐", "amount": "300ml"},
+      {"name": "生抽", "amount": "2勺"},
+      {"name": "老抽", "amount": "半勺"},
+      {"name": "料酒", "amount": "1勺"},
+      {"name": "姜片", "amount": "5片"},
+      {"name": "葱", "amount": "2根"}
+    ],
+    "steps": [
+      "鸡翅洗净，两面划刀方便入味",
+      "冷水下锅焯水去血沫",
+      "锅中放少许油，煎至两面金黄",
+      "加入姜片葱段炒香",
+      "倒入可乐，加入生抽老抽料酒",
+      "大火烧开后转小火炖煮20分钟",
+      "最后大火收汁，汤汁浓稠即可"
+    ],
+    "nutrition": {
+      "calories": 290,
+      "protein": 22,
+      "carbs": 18,
+      "fat": 14
+    },
+    "tags": ["鸡肉", "家常菜", "下饭菜"],
+    "rating": 4.7,
+    "reviews": 1089
+  },
+  {
+    "id": 7,
+    "title": "蒜蓉西兰花",
+    "category": "素菜",
+    "cuisine": "中式",
+    "difficulty": "简单",
+    "time": "10分钟",
+    "servings": 2,
+    "image": "https://images.unsplash.com/photo-1584270354949-c26b0d5b4a0c?w=800",
+    "description": "清淡爽口，营养丰富",
+    "ingredients": [
+      {"name": "西兰花", "amount": "300g"},
+      {"name": "大蒜", "amount": "6瓣"},
+      {"name": "生抽", "amount": "1勺"},
+      {"name": "蚝油", "amount": "1勺"},
+      {"name": "盐", "amount": "适量"},
+      {"name": "食用油", "amount": "2勺"}
+    ],
+    "steps": [
+      "西兰花切小朵，用盐水浸泡10分钟",
+      "烧开水，加少许盐和油，焯烫西兰花1分钟",
+      "捞出过凉水，沥干水分",
+      "大蒜剁成蒜末",
+      "锅中热油，爆香一半蒜末",
+      "放入西兰花快速翻炒",
+      "加入生抽蚝油调味",
+      "撒上剩余蒜末炒匀出锅"
+    ],
+    "nutrition": {
+      "calories": 80,
+      "protein": 4,
+      "carbs": 8,
+      "fat": 4
+    },
+    "tags": ["蔬菜", "素菜", "健康菜"],
+    "rating": 4.5,
+    "reviews": 567
+  },
+  {
+    "id": 8,
+    "title": "意大利面",
+    "category": "西餐",
+    "cuisine": "意式",
+    "difficulty": "简单",
+    "time": "20分钟",
+    "servings": 2,
+    "image": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=800",
+    "description": "经典番茄肉酱意面",
+    "ingredients": [
+      {"name": "意大利面", "amount": "200g"},
+      {"name": "猪肉末", "amount": "150g"},
+      {"name": "番茄", "amount": "2个"},
+      {"name": "洋葱", "amount": "半个"},
+      {"name": "大蒜", "amount": "3瓣"},
+      {"name": "番茄酱", "amount": "2勺"},
+      {"name": "橄榄油", "amount": "2勺"},
+      {"name": "罗勒叶", "amount": "适量"}
+    ],
+    "steps": [
+      "大锅烧水，加盐，放入意面煮8-10分钟",
+      "洋葱切丁，番茄去皮切块",
+      "锅中放橄榄油，炒香洋葱蒜末",
+      "加入肉末炒至变色",
+      "加入番茄块和番茄酱翻炒",
+      "小火炖煮10分钟成酱汁",
+      "意面捞出放入酱汁中拌匀",
+      "撒上罗勒叶和芝士粉"
+    ],
+    "nutrition": {
+      "calories": 420,
+      "protein": 18,
+      "carbs": 58,
+      "fat": 14
+    },
+    "tags": ["面食", "西餐", "意面"],
+    "rating": 4.6,
+    "reviews": 834
+  },
+  {
+    "id": 9,
+    "title": "寿司卷",
+    "category": "日料",
+    "cuisine": "日式",
+    "difficulty": "中等",
+    "time": "45分钟",
+    "servings": 4,
+    "image": "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=800",
+    "description": "自制美味寿司",
+    "ingredients": [
+      {"name": "寿司米", "amount": "300g"},
+      {"name": "寿司醋", "amount": "3勺"},
+      {"name": "海苔", "amount": "4张"},
+      {"name": "黄瓜", "amount": "1根"},
+      {"name": "胡萝卜", "amount": "1根"},
+      {"name": "蟹柳", "amount": "4根"},
+      {"name": "日式大根", "amount": "适量"}
+    ],
+    "steps": [
+      "寿司米洗净，按1:1.2比例加水煮熟",
+      "趁热拌入寿司醋，放凉备用",
+      "黄瓜胡萝卜切细条",
+      "竹帘上铺海苔，铺上米饭",
+      "在一端放上黄瓜胡萝卜蟹柳",
+      "借助竹帘卷紧",
+      "刀沾水切成6-8段"
+    ],
+    "nutrition": {
+      "calories": 280,
+      "protein": 8,
+      "carbs": 52,
+      "fat": 4
+    },
+    "tags": ["米饭", "日料", "海鲜"],
+    "rating": 4.7,
+    "reviews": 445
+  },
+  {
+    "id": 10,
+    "title": "牛油果沙拉",
+    "category": "轻食",
+    "cuisine": "西式",
+    "difficulty": "简单",
+    "time": "10分钟",
+    "servings": 2,
+    "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800",
+    "description": "健康轻食，营养均衡",
+    "ingredients": [
+      {"name": "牛油果", "amount": "1个"},
+      {"name": "圣女果", "amount": "8个"},
+      {"name": "生菜", "amount": "适量"},
+      {"name": "玉米粒", "amount": "2勺"},
+      {"name": "橄榄油", "amount": "1勺"},
+      {"name": "柠檬汁", "amount": "1勺"},
+      {"name": "黑胡椒", "amount": "适量"}
+    ],
+    "steps": [
+      "生菜洗净撕小块",
+      "牛油果切块，淋上柠檬汁防氧化",
+      "圣女果对半切开",
+      "所有食材放入碗中",
+      "淋上橄榄油",
+      "撒上海盐和黑胡椒",
+      "轻轻拌匀即可"
+    ],
+    "nutrition": {
+      "calories": 220,
+      "protein": 4,
+      "carbs": 16,
+      "fat": 18
+    },
+    "tags": ["沙拉", "轻食", "健康菜", "素食"],
+    "rating": 4.8,
+    "reviews": 678
+  },
+  {
+    "id": 11,
+    "title": "红烧肉炖土豆",
+    "category": "家常菜",
+    "cuisine": "中式",
+    "difficulty": "中等",
+    "time": "60分钟",
+    "servings": 4,
+    "image": "https://images.unsplash.com/photo-1432139509613-5c4255815697?w=800",
+    "description": "肉香浓郁，土豆软糯",
+    "ingredients": [
+      {"name": "五花肉", "amount": "400g"},
+      {"name": "土豆", "amount": "2个"},
+      {"name": "冰糖", "amount": "20g"},
+      {"name": "生抽", "amount": "2勺"},
+      {"name": "老抽", "amount": "1勺"},
+      {"name": "八角", "amount": "2个"},
+      {"name": "葱", "amount": "3根"}
+    ],
+    "steps": [
+      "五花肉切块焯水",
+      "土豆去皮切块",
+      "炒糖色后放入肉块上色",
+      "加入调料和水炖煮30分钟",
+      "放入土豆块继续炖20分钟",
+      "大火收汁即可"
+    ],
+    "nutrition": {
+      "calories": 380,
+      "protein": 16,
+      "carbs": 28,
+      "fat": 22
+    },
+    "tags": ["猪肉", "土豆", "家常菜"],
+    "rating": 4.7,
+    "reviews": 892
+  },
+  {
+    "id": 12,
+    "title": "蛋炒饭",
+    "category": "主食",
+    "cuisine": "中式",
+    "difficulty": "简单",
+    "time": "10分钟",
+    "servings": 1,
+    "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800",
+    "description": "粒粒分明，香气扑鼻",
+    "ingredients": [
+      {"name": "米饭", "amount": "1碗"},
+      {"name": "鸡蛋", "amount": "2个"},
+      {"name": "葱花", "amount": "适量"},
+      {"name": "盐", "amount": "适量"},
+      {"name": "生抽", "amount": "半勺"}
+    ],
+    "steps": [
+      "鸡蛋打散，加少许盐",
+      "锅中热油，倒入蛋液快速划散",
+      "加入隔夜米饭，用铲子压散",
+      "大火翻炒均匀",
+      "加入盐和生抽调味",
+      "撒上葱花炒匀出锅"
+    ],
+    "nutrition": {
+      "calories": 420,
+      "protein": 14,
+      "carbs": 56,
+      "fat": 16
+    },
+    "tags": ["米饭", "主食", "快手菜"],
+    "rating": 4.5,
+    "reviews": 1523
+  }
+]

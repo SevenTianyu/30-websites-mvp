@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="发现美味食谱，分享烹饪灵感。提供中餐、西餐、日料等多种美食做法">
+    <title>美味食谱 - 发现烹饪灵感</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: #fafafa;
+            color: #333;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* 导航 */
+        .navbar {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #e65100;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: #e65100; }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #ff6f00 0%, #e65100 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            background: white;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 20px 30px;
+            font-size: 1.1rem;
+            outline: none;
+        }
+        .search-box button {
+            background: #e65100;
+            color: white;
+            border: none;
+            padding: 0 30px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        /* 分类 */
+        .categories {
+            padding: 60px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: #333;
+        }
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 20px;
+        }
+        .category-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .category-card i {
+            font-size: 2.5rem;
+            color: #e65100;
+            margin-bottom: 15px;
+        }
+        .category-card h3 {
+            font-size: 1rem;
+            color: #333;
+        }
+        
+        /* 食谱网格 */
+        .recipes-section {
+            padding: 60px 0;
+            background: white;
+        }
+        .filter-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: #e65100;
+            color: white;
+            border-color: #e65100;
+        }
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+        .recipe-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .recipe-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+        .recipe-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .recipe-content {
+            padding: 20px;
+        }
+        .recipe-category {
+            color: #e65100;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .recipe-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .recipe-meta {
+            display: flex;
+            gap: 15px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        .recipe-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .recipe-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+            color: #ffc107;
+        }
+        
+        /* 广告位 */
+        .ad-container {
+            background: #f5f5f5;
+            border: 2px dashed #ddd;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            margin: 40px 0;
+            color: #999;
+        }
+        .ad-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        
+        /* 页脚 */
+        .footer {
+            background: #333;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer h4 {
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        .footer a {
+            color: #aaa;
+            text-decoration: none;
+            display: block;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+        .footer a:hover { color: #e65100; }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #888;
+        }
+        
+        /* 响应式 */
+        @media (max-width: 1024px) {
+            .recipes-grid { grid-template-columns: repeat(3, 1fr); }
+            .category-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .recipes-grid { grid-template-columns: repeat(2, 1fr); }
+            .category-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 2rem; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>美味食谱</span>
+            </a>
+            <div class="nav-links">
+                <a href="#recipes">全部食谱</a>
+                <a href="#categories">分类</a>
+                <a href="#nutrition">营养计算</a>
+                <a href="#favorites">我的收藏</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>发现美味灵感</h1>
+            <p>超过10000+道精选食谱，让烹饪变得简单有趣</p>
+            <div class="search-box">
+                <input type="text" placeholder="搜索食谱、食材..." id="searchInput">
+                <button onclick="searchRecipes()"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">热门分类</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="filterByCategory('家常菜')">
+                    <i class="fas fa-home"></i>
+                    <h3>家常菜</h3>
+                </div>
+                <div class="category-card" onclick="filterByCategory('川菜')">
+                    <i class="fas fa-pepper-hot"></i>
+                    <h3>川菜</h3>
+                </div>
+                <div class="category-card" onclick="filterByCategory('面食')">
+                    <i class="fas fa-bacon"></i>
+                    <h3>面食</h3>
+                </div>
+                <div class="category-card" onclick="filterByCategory('西餐')">
+                    <i class="fas fa-pizza-slice"></i>
+                    <h3>西餐</h3>
+                </div>
+                <div class="category-card" onclick="filterByCategory('日料')">
+                    <i class="fas fa-fish"></i>
+                    <h3>日料</h3>
+                </div>
+                <div class="category-card" onclick="filterByCategory('轻食')">
+                    <i class="fas fa-leaf"></i>
+                    <h3>轻食</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="ad-container">
+            <div class="ad-label">广告</div>
+            <i class="fas fa-ad" style="font-size: 2rem; margin-bottom: 10px;"></i>
+            <p>Google AdSense 广告位预留</p>
+        </div>
+    </div>
+
+    <section class="recipes-section" id="recipes">
+        <div class="container">
+            <h2 class="section-title">精选食谱</h2>
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterRecipes('all')">全部</button>
+                <button class="filter-btn" onclick="filterRecipes('家常菜')">家常菜</button>
+                <button class="filter-btn" onclick="filterRecipes('川菜')">川菜</button>
+                <button class="filter-btn" onclick="filterRecipes('面食')">面食</button>
+                <button class="filter-btn" onclick="filterRecipes('海鲜')">海鲜</button>
+                <button class="filter-btn" onclick="filterRecipes('素菜')">素菜</button>
+            </div>
+            <div class="recipes-grid" id="recipesGrid">
+                <!-- 由JS动态加载 -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>关于我们</h4>
+                    <a href="#">品牌故事</a>
+                    <a href="#">联系我们</a>
+                    <a href="#">加入我们</a>
+                </div>
+                <div>
+                    <h4>帮助中心</h4>
+                    <a href="#">使用指南</a>
+                    <a href="#">常见问题</a>
+                    <a href="#">意见反馈</a>
+                </div>
+                <div>
+                    <h4>合作服务</h4>
+                    <a href="#">商务合作</a>
+                    <a href="#">广告投放</a>
+                    <a href="#">API接入</a>
+                </div>
+                <div>
+                    <h4>关注我们</h4>
+                    <a href="#"><i class="fab fa-weixin"></i> 微信公众号</a>
+                    <a href="#"><i class="fab fa-weibo"></i> 新浪微博</a>
+                    <a href="#"><i class="fab fa-tiktok"></i> 抖音</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 美味食谱. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

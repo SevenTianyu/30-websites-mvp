@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>密码生成器 - 安全密码工具</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #1a1a2e; color: white; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .container { background: #16213e; padding: 40px; border-radius: 20px; width: 100%; max-width: 500px; }
+        h1 { text-align: center; margin-bottom: 30px; }
+        .password-display { background: #0f3460; padding: 20px; border-radius: 12px; text-align: center; font-size: 1.5rem; font-family: monospace; margin-bottom: 20px; word-break: break-all; }
+        .options { margin: 20px 0; }
+        .option { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; }
+        .strength-bar { height: 10px; background: #e0e0e0; border-radius: 5px; margin: 20px 0; overflow: hidden; }
+        .strength-fill { height: 100%; width: 0; transition: all 0.3s; }
+        .strength-weak { background: #ef4444; }
+        .strength-medium { background: #f59e0b; }
+        .strength-strong { background: #10b981; }
+        button { width: 100%; padding: 15px; background: #e94560; color: white; border: none; border-radius: 10px; font-size: 1.1rem; cursor: pointer; margin-top: 10px; }
+        button:hover { background: #d63050; }
+        .check-section { margin-top: 30px; padding-top: 30px; border-top: 1px solid #0f3460; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 密码生成器</h1>
+        
+        <div class="password-display" id="password">点击生成密码</div>
+        
+        <div class="strength-bar">
+            <div class="strength-fill" id="strengthBar"></div>
+        </div>
+        <p id="strengthText" style="text-align: center; color: #94a3b8;">强度: --</p>
+        
+        <div class="options">
+            <div class="option">
+                <label>密码长度</label>
+                <input type="number" id="length" value="16" min="4" max="64" style="width: 80px; padding: 5px;">
+            </div>
+            <div class="option">
+                <label>大写字母</label>
+                <input type="checkbox" id="uppercase" checked>
+            </div>
+            <div class="option">
+                <label>小写字母</label>
+                <input type="checkbox" id="lowercase" checked>
+            </div>
+            <div class="option">
+                <label>数字</label>
+                <input type="checkbox" id="numbers" checked>
+            </div>
+            <div class="option">
+                <label>特殊符号</label>
+                <input type="checkbox" id="symbols">
+            </div>
+        </div>
+        
+        <button onclick="generate()">生成密码</button>
+        <button onclick="copyPassword()" style="background: #0f3460; margin-top: 10px;">复制密码</button>
+        
+        <div class="check-section">
+            <h3 style="margin-bottom: 15px;">密码强度检测</h3>
+            <input type="text" id="checkInput" placeholder="输入密码检测强度..." style="width: 100%; padding: 12px; border: none; border-radius: 8px; margin-bottom: 10px;">
+            <button onclick="checkStrength()" style="background: #10b981;">检测</button>
+            <p id="checkResult" style="text-align: center; margin-top: 10px;"></p>
+        </div>
+    </div>
+
+    <script>
+        async function generate() {
+            const options = {
+                length: parseInt(document.getElementById('length').value),
+                uppercase: document.getElementById('uppercase').checked,
+                lowercase: document.getElementById('lowercase').checked,
+                numbers: document.getElementById('numbers').checked,
+                symbols: document.getElementById('symbols').checked
+            };
+            
+            const res = await fetch('/api/generate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(options)
+            });
+            const data = await res.json();
+            
+            document.getElementById('password').textContent = data.password;
+            document.getElementById('strengthText').textContent = '强度: ' + data.strength;
+            
+            const bar = document.getElementById('strengthBar');
+            bar.style.width = (data.score * 20) + '%';
+            bar.className = 'strength-fill strength-' + (data.strength === '强' ? 'strong' : data.strength === '中' ? 'medium' : 'weak');
+        }
+        
+        function copyPassword() {
+            const pwd = document.getElementById('password').textContent;
+            navigator.clipboard.writeText(pwd);
+            alert('已复制！');
+        }
+        
+        async function checkStrength() {
+            const password = document.getElementById('checkInput').value;
+            const res = await fetch('/api/check-strength', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password })
+            });
+            const data = await res.json();
+            document.getElementById('checkResult').textContent = `强度: ${data.strength} (${data.score}/100)`;
+        }
+    </script>
+</body>
+</html>

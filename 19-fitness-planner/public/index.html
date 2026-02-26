@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健身计划生成器 - 个性化训练方案</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: linear-gradient(135deg, #f093fb, #f5576c); min-height: 100vh; padding: 40px 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { text-align: center; color: white; margin-bottom: 30px; }
+        .form-card { background: white; padding: 30px; border-radius: 20px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; }
+        input, select { width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem; }
+        button { width: 100%; padding: 15px; background: #f5576c; color: white; border: none; border-radius: 10px; font-size: 1.1rem; cursor: pointer; }
+        .plan-card { background: white; padding: 30px; border-radius: 20px; display: none; }
+        .plan-card.show { display: block; }
+        .day-item { padding: 15px; background: #f8f9fa; border-radius: 10px; margin-bottom: 10px; }
+        .day-item h4 { color: #f5576c; margin-bottom: 8px; }
+        .exercise-list { padding-left: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💪 健身计划生成器</h1>
+        
+        <div class="form-card">
+            <div class="form-group">
+                <label>年龄</label>
+                <input type="number" id="age" placeholder="25">
+            </div>
+            <div class="form-group">
+                <label>身高 (cm)</label>
+                <input type="number" id="height" placeholder="170">
+            </div>
+            <div class="form-group">
+                <label>体重 (kg)</label>
+                <input type="number" id="weight" placeholder="65">
+            </div>
+            <div class="form-group">
+                <label>健身目标</label>
+                <select id="goal">
+                    <option value="lose">减脂</option>
+                    <option value="muscle">增肌</option>
+                    <option value="maintain">维持</option>
+                </select>
+            </div>
+            <button onclick="generatePlan()">生成计划</button>
+        </div>
+        
+        <div class="plan-card" id="planResult">
+            <h2 id="planName"></h2>
+            <p id="bmiInfo"></p>
+            <div id="planDays"></div>
+        </div>
+    </div>
+
+    <script>
+        async function generatePlan() {
+            const data = {
+                age: document.getElementById('age').value || 25,
+                height: document.getElementById('height').value || 170,
+                weight: document.getElementById('weight').value || 65,
+                goal: document.getElementById('goal').value,
+                level: 'beginner'
+            };
+            
+            const res = await fetch('/api/generate-plan', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            const result = await res.json();
+            
+            document.getElementById('planName').textContent = result.plan.name;
+            document.getElementById('bmiInfo').textContent = `您的BMI: ${result.bmi}`;
+            document.getElementById('planDays').innerHTML = result.plan.days.map(d => `
+                <div class="day-item">
+                    <h4>${d.day} - ${d.focus}</h4>
+                    <ul class="exercise-list">
+                        ${d.exercises.map(e => `<li>${e}</li>`).join('')}
+                    </ul>
+                </div>
+            `).join('');
+            
+            document.getElementById('planResult').classList.add('show');
+        }
+    </script>
+</body>
+</html>

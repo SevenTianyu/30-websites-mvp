@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>单位换算器</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔄 单位换算器</h1>
+            <p>快速、精准的多功能单位转换工具</p>
+        </header>
+
+        <main>
+            <div class="converter-tabs">
+                <button class="tab-btn active" data-category="length">📏 长度</button>
+                <button class="tab-btn" data-category="weight">⚖️ 重量</button>
+                <button class="tab-btn" data-category="temperature">🌡️ 温度</button>
+                <button class="tab-btn" data-category="area">📐 面积</button>
+                <button class="tab-btn" data-category="volume">🧪 体积</button>
+                <button class="tab-btn" data-category="speed">🚀 速度</button>
+                <button class="tab-btn" data-category="digital">💾 数字存储</button>
+            </div>
+
+            <div class="converter-panel">
+                <div class="input-group">
+                    <label for="input-value">输入值</label>
+                    <input type="number" id="input-value" placeholder="请输入数值" step="any">
+                </div>
+
+                <div class="unit-selectors">
+                    <div class="unit-group">
+                        <label for="from-unit">从</label>
+                        <select id="from-unit"></select>
+                    </div>
+
+                    <button class="swap-btn" id="swap-btn" title="交换单位">
+                        ⇄
+                    </button>
+
+                    <div class="unit-group">
+                        <label for="to-unit">到</label>
+                        <select id="to-unit"></select>
+                    </div>
+                </div>
+
+                <div class="result-section">
+                    <div class="result-display">
+                        <span id="result-value">0</span>
+                        <span id="result-unit"></span>
+                    </div>
+                    <div class="formula-display" id="formula"></div>
+                </div>
+
+                <button class="convert-btn" id="convert-btn">开始换算</button>
+            </div>
+
+            <div class="quick-conversions" id="quick-conversions">
+                <h3>常用换算参考</h3>
+                <div class="quick-list" id="quick-list"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>单位换算器 v1.0 | 精准计算 · 便捷生活</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

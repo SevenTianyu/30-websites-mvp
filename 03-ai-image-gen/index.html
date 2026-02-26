@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 图片生成器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 AI 图片生成器</h1>
+            <p>输入文本描述，生成精美图片</p>
+        </header>
+
+        <main class="main-content">
+            <!-- 生成区域 -->
+            <section class="generate-section">
+                <div class="input-group">
+                    <label for="prompt">图片描述</label>
+                    <textarea 
+                        id="prompt" 
+                        placeholder="描述你想生成的图片，例如：一只可爱的橘猫在樱花树下睡觉..."
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <div class="options-row">
+                    <div class="option-group">
+                        <label for="style">图片风格</label>
+                        <select id="style">
+                            <option value="realistic">写实风格</option>
+                            <option value="anime">动漫风格</option>
+                            <option value="oil">油画风格</option>
+                            <option value="watercolor">水彩风格</option>
+                            <option value="sketch">素描风格</option>
+                            <option value="digital">数字艺术</option>
+                            <option value="3d">3D渲染</option>
+                            <option value="pixel">像素艺术</option>
+                        </select>
+                    </div>
+
+                    <div class="option-group">
+                        <label for="size">图片尺寸</label>
+                        <select id="size">
+                            <option value="1024x1024">1024 × 1024 (方形)</option>
+                            <option value="1024x1536">1024 × 1536 (竖屏)</option>
+                            <option value="1536x1024">1536 × 1024 (横屏)</option>
+                            <option value="512x512">512 × 512 (小图)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="generateBtn" class="generate-btn">
+                    <span class="btn-text">✨ 生成图片</span>
+                    <span class="btn-loading" style="display:none;">
+                        <span class="spinner"></span>
+                        生成中...
+                    </span>
+                </button>
+            </section>
+
+            <!-- 结果展示区域 -->
+            <section class="result-section" id="resultSection" style="display:none;">
+                <h2>生成结果</h2>
+                <div class="image-container">
+                    <img id="resultImage" alt="生成的图片">
+                    <div class="image-actions">
+                        <button id="downloadBtn" class="action-btn download-btn">💾 下载图片</button>
+                        <button id="regenerateBtn" class="action-btn">🔄 重新生成</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 历史记录区域 -->
+            <section class="history-section">
+                <div class="history-header">
+                    <h2>📜 历史记录</h2>
+                    <button id="clearHistoryBtn" class="clear-btn">清空历史</button>
+                </div>
+                <div class="history-grid" id="historyGrid">
+                    <div class="empty-history">暂无历史记录</div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>AI 图片生成器 MVP | 端口 3503</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

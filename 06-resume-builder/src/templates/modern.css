@@ -1,0 +1,112 @@
+.template-modern {
+  font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+  padding: 40px;
+  max-width: 210mm;
+  margin: 0 auto;
+  background: white;
+  color: #1f2937;
+  line-height: 1.6;
+}
+
+.template-modern .resume-header {
+  text-align: center;
+  padding-bottom: 24px;
+  border-bottom: 2px solid #e5e7eb;
+  margin-bottom: 24px;
+}
+
+.template-modern h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 8px;
+  letter-spacing: -0.5px;
+}
+
+.template-modern .title {
+  font-size: 18px;
+  color: #4f46e5;
+  font-weight: 500;
+  margin: 0 0 16px;
+}
+
+.template-modern .contact-info {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.template-modern .contact-info span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.template-modern .resume-section {
+  margin-bottom: 24px;
+}
+
+.template-modern h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 16px;
+}
+
+.template-modern .experience-item,
+.template-modern .education-item {
+  margin-bottom: 16px;
+}
+
+.template-modern .item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.template-modern .item-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.template-modern .duration {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.template-modern .company {
+  font-size: 14px;
+  color: #4f46e5;
+  margin: 0 0 8px;
+}
+
+.template-modern .description {
+  font-size: 14px;
+  color: #374151;
+  margin: 0;
+  white-space: pre-line;
+}
+
+.template-modern .skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.template-modern .skill-tag {
+  background: #f3f4f6;
+  color: #374151;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+}

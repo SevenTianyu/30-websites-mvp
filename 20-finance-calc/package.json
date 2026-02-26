@@ -1,0 +1,19 @@
+{
+  "name": "finance-calc",
+  "version": "1.0.0",
+  "description": "理财计算器大全 - 房贷、复利、退休规划、投资收益率、税务计算",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": ["理财", "计算器", "房贷", "复利", "退休规划", "投资", "税务"],
+  "author": "Finance Calc Team",
+  "license": "MIT"
+}

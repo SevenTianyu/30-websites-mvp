@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关键词研究工具 - Keyword Research Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 关键词研究工具</h1>
+            <p>Keyword Research Tool - 搜索量估算、长尾词生成、难度评分、竞品分析</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="keywordInput" placeholder="输入关键词，例如: digital marketing" />
+                <button onclick="analyzeKeyword()">分析关键词</button>
+            </div>
+            <div class="batch-search">
+                <textarea id="batchInput" placeholder="批量分析（每行一个关键词）"></textarea>
+                <button onclick="batchAnalyze()">批量分析</button>
+            </div>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>正在分析...</p>
+        </div>
+
+        <div id="results" class="results hidden">
+            <div class="main-metrics">
+                <h2>📊 关键词概览: <span id="mainKeyword"></span></h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">👥</div>
+                        <div class="metric-value" id="searchVolume">-</div>
+                        <div class="metric-label">月搜索量</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">📈</div>
+                        <div class="metric-value" id="keywordDifficulty">-</div>
+                        <div class="metric-label">关键词难度 (0-100)</div>
+                        <div class="difficulty-bar">
+                            <div class="difficulty-fill" id="difficultyFill"></div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">💰</div>
+                        <div class="metric-value" id="cpc">-</div>
+                        <div class="metric-label">CPC (预估)</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">🏆</div>
+                        <div class="metric-value" id="competition">-</div>
+                        <div class="metric-label">竞争程度</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-section">
+                <div class="chart-container">
+                    <h3>📈 搜索趋势 (12个月)</h3>
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+
+            <div class="two-columns">
+                <div class="column">
+                    <h3>🎯 长尾关键词建议 (Top 15)</h3>
+                    <div class="table-container">
+                        <table id="longTailTable">
+                            <thead>
+                                <tr>
+                                    <th>关键词</th>
+                                    <th>搜索量</th>
+                                    <th>难度</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="column">
+                    <h3>🔗 相关关键词 (Top 10)</h3>
+                    <div class="table-container">
+                        <table id="relatedTable">
+                            <thead>
+                                <tr>
+                                    <th>关键词</th>
+                                    <th>搜索量</th>
+                                    <th>难度</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="competitors-section">
+                <h3>🏢 竞争对手分析</h3>
+                <div class="table-container">
+                    <table id="competitorsTable">
+                        <thead>
+                            <tr>
+                                <th>排名</th>
+                                <th>域名</th>
+                                <th>域名权重</th>
+                                <th>外链数</th>
+                                <th>预估流量</th>
+                                <th>内容质量</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="batchResults" class="results hidden">
+            <h3>📋 批量分析结果</h3>
+            <div class="table-container">
+                <table id="batchTable">
+                    <thead>
+                        <tr>
+                            <th>关键词</th>
+                            <th>搜索量</th>
+                            <th>难度</th>
+                            <th>CPC</th>
+                            <th>竞争</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Keyword Research Tool MVP | 端口 3502</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

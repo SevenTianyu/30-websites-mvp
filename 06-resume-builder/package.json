@@ -1,0 +1,14 @@
+{
+  "name": "resume-builder",
+  "version": "1.0.0",
+  "description": "简历生成器 - 专业简历制作工具",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "puppeteer": "^21.0.0"
+  }
+}

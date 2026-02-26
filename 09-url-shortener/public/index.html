@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>短链接服务 - URL缩短工具</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: linear-gradient(135deg, #667eea, #764ba2); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .container { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); width: 90%; max-width: 600px; }
+        h1 { text-align: center; color: #333; margin-bottom: 30px; }
+        .input-group { display: flex; gap: 10px; margin-bottom: 20px; }
+        input { flex: 1; padding: 15px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem; }
+        button { padding: 15px 30px; background: #667eea; color: white; border: none; border-radius: 10px; cursor: pointer; font-size: 1rem; }
+        button:hover { background: #5a67d8; }
+        .result { margin-top: 20px; padding: 20px; background: #f7fafc; border-radius: 10px; display: none; }
+        .result.show { display: block; }
+        .short-url { font-size: 1.2rem; color: #667eea; font-weight: bold; }
+        .stats { margin-top: 10px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 短链接服务</h1>
+        <div class="input-group">
+            <input type="text" id="urlInput" placeholder="输入长链接...">
+            <button onclick="shorten()">生成短链接</button>
+        </div>
+        <div class="input-group">
+            <input type="text" id="customInput" placeholder="自定义短码（可选）">
+        </div>
+        <div class="result" id="result">
+            <p>短链接：</p>
+            <p class="short-url" id="shortUrl"></p>
+            <button onclick="copyUrl()">复制</button>
+            <div class="stats" id="stats"></div>
+        </div>
+    </div>
+
+    <script>
+        async function shorten() {
+            const url = document.getElementById('urlInput').value;
+            const customCode = document.getElementById('customInput').value;
+            if (!url) return alert('请输入URL');
+            
+            const res = await fetch('/api/shorten', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ url, customCode })
+            });
+            const data = await res.json();
+            
+            document.getElementById('shortUrl').textContent = data.shortUrl;
+            document.getElementById('result').classList.add('show');
+        }
+        
+        function copyUrl() {
+            navigator.clipboard.writeText(document.getElementById('shortUrl').textContent);
+            alert('已复制！');
+        }
+    </script>
+</body>
+</html>

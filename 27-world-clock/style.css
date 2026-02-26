@@ -1,0 +1,308 @@
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --bg: #0f172a;
+    --bg-card: #1e293b;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --success: #10b981;
+    --warning: #f59e0b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+section {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border);
+}
+
+section h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+    color: var(--text);
+}
+
+/* 时钟样式 */
+.clocks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.clock-card {
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.clock-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px rgba(79, 70, 229, 0.3);
+}
+
+.clock-card .city {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.clock-card .timezone {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.clock-card .time {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0.5rem 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.clock-card .date {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.clock-card .offset {
+    font-size: 0.75rem;
+    color: var(--success);
+    margin-top: 0.5rem;
+}
+
+.clock-card .remove {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    transition: all 0.2s;
+}
+
+.clock-card .remove:hover {
+    background: #ef4444;
+    color: white;
+}
+
+.add-clock {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+select, input, button {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 1rem;
+}
+
+select:focus, input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+button {
+    background: var(--primary);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* 转换器样式 */
+.converter-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.converter-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.converter-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.converter-group select,
+.converter-group input {
+    width: 100%;
+}
+
+.converter-arrow {
+    font-size: 1.5rem;
+    color: var(--primary);
+    padding-bottom: 0.75rem;
+}
+
+.convert-btn {
+    margin-top: 1.5rem;
+    width: 100%;
+}
+
+/* 会议规划样式 */
+.meeting-input {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.meeting-input label {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.meeting-input input,
+.meeting-input select {
+    flex: 1;
+    min-width: 200px;
+}
+
+.plan-btn {
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+
+.meeting-results {
+    display: none;
+}
+
+.meeting-results.show {
+    display: block;
+}
+
+.meeting-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.meeting-table th,
+.meeting-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.meeting-table th {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.meeting-table .time-good {
+    color: var(--success);
+}
+
+.meeting-table .time-moderate {
+    color: var(--warning);
+}
+
+.meeting-table .time-bad {
+    color: #ef4444;
+}
+
+.meeting-table .business-hours {
+    background: rgba(16, 185, 129, 0.1);
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    section {
+        padding: 1.5rem;
+    }
+    
+    .clocks-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .converter-row {
+        flex-direction: column;
+    }
+    
+    .converter-arrow {
+        transform: rotate(90deg);
+        padding: 0;
+    }
+}

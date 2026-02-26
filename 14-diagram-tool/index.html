@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>流程图工具</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* 工具栏 */
+        .toolbar {
+            width: 200px;
+            background: #fff;
+            border-right: 1px solid #ddd;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toolbar h2 {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .tool-section {
+            margin-bottom: 16px;
+        }
+
+        .tool-btn {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .tool-btn:hover {
+            background: #f0f0f0;
+            border-color: #1890ff;
+        }
+
+        .tool-btn.active {
+            background: #e6f7ff;
+            border-color: #1890ff;
+            color: #1890ff;
+        }
+
+        .shape-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 画布区域 */
+        .canvas-area {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #canvas {
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+            background: #fff;
+            background-image: 
+                linear-gradient(#e0e0e0 1px, transparent 1px),
+                linear-gradient(90deg, #e0e0e0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* 属性面板 */
+        .properties {
+            width: 240px;
+            background: #fff;
+            border-left: 1px solid #ddd;
+            padding: 16px;
+        }
+
+        .properties h3 {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .prop-group {
+            margin-bottom: 16px;
+        }
+
+        .prop-group label {
+            display: block;
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 6px;
+        }
+
+        .prop-group input,
+        .prop-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .prop-group input[type="color"] {
+            height: 36px;
+            padding: 2px;
+        }
+
+        /* 操作按钮 */
+        .actions {
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid #ddd;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 8px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #1890ff;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #40a9ff;
+        }
+
+        .btn-danger {
+            background: #ff4d4f;
+            color: #fff;
+        }
+
+        .btn-danger:hover {
+            background: #ff7875;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d9d9d9;
+        }
+
+        /* 选中框 */
+        .selection-box {
+            position: absolute;
+            border: 2px dashed #1890ff;
+            background: rgba(24, 144, 255, 0.1);
+            pointer-events: none;
+        }
+
+        /* 提示 */
+        .hint {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 12px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 工具栏 -->
+        <div class="toolbar">
+            <div class="tool-section">
+                <h2>选择工具</h2>
+                <button class="tool-btn active" data-tool="select">
+                    <span class="shape-icon">↖</span>
+                    选择/移动
+                </button>
+                <button class="tool-btn" data-tool="line">
+                    <span class="shape-icon">/</span>
+                    连接线
+                </button>
+            </div>
+
+            <div class="tool-section">
+                <h2>图形元素</h2>
+                <button class="tool-btn" data-tool="rectangle">
+                    <span class="shape-icon">▭</span>
+                    矩形
+                </button>
+                <button class="tool-btn" data-tool="circle">
+                    <span class="shape-icon">○</span>
+                    圆形
+                </button>
+                <button class="tool-btn" data-tool="diamond">
+                    <span class="shape-icon">◇</span>
+                    菱形
+                </button>
+                <button class="tool-btn" data-tool="parallelogram">
+                    <span class="shape-icon">▱</span>
+                    平行四边形
+                </button>
+                <button class="tool-btn" data-tool="ellipse">
+                    <span class="shape-icon">⬭</span>
+                    椭圆
+                </button>
+                <button class="tool-btn" data-tool="hexagon">
+                    <span class="shape-icon">⬡</span>
+                    六边形
+                </button>
+            </div>
+
+            <div class="actions">
+                <button class="action-btn btn-secondary" id="clearBtn">清空画布</button>
+                <button class="action-btn btn-primary" id="exportPng">导出 PNG</button>
+                <button class="action-btn btn-primary" id="exportSvg">导出 SVG</button>
+            </div>
+        </div>
+
+        <!-- 画布区域 -->
+        <div class="canvas-area">
+            <svg id="canvas" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <!-- 箭头标记 -->
+                    <marker id="arrowhead" markerWidth="10" markerHeight="7" 
+                            refX="9" refY="3.5" orient="auto">
+                        <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+                    </marker>
+                </defs>
+                <g id="grid"></g>
+                <g id="shapes"></g>
+                <g id="lines"></g>
+                <g id="selection"></g>
+            </svg>
+            <div class="hint" id="hint">拖拽图形到画布，点击选择，双击编辑文字</div>
+        </div>
+
+        <!-- 属性面板 -->
+        <div class="properties">
+            <h3>属性设置</h3>
+            <div id="propContent">
+                <p style="color: #999; font-size: 13px;">选择一个元素以编辑属性</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 状态管理
+        const state = {
+            tool: 'select',
+            shapes: [],
+            lines: [],
+            selectedId: null,
+            isDrawing: false,
+            isDragging: false,
+            dragStart: { x: 0, y: 0 },
+            tempShape: null,
+            tempLine: null,
+            nextId: 1
+        };
+
+        // DOM 元素
+        const canvas = document.getElementById('canvas');
+        const shapesGroup = document.getElementById('shapes');
+        const linesGroup = document.getElementById('lines');
+        const selectionGroup = document.getElementById('selection');
+        const propContent = document.getElementById('propContent');
+        const hint = document.getElementById('hint');
+
+        // 工具切换
+        document.querySelectorAll('.tool-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.tool = btn.dataset.tool;
+                updateHint();
+            });
+        });
+
+        function updateHint() {
+            const hints = {
+                select: '拖拽移动图形，点击选择，双击编辑文字',
+                line: '点击起始图形，然后点击目标图形创建连接',
+                rectangle: '拖拽绘制矩形',
+                circle: '拖拽绘制圆形',
+                diamond: '拖拽绘制菱形',
+                parallelogram: '拖拽绘制平行四边形',
+                ellipse: '拖拽绘制椭圆',
+                hexagon: '拖拽绘制六边形'
+            };
+            hint.textContent = hints[state.tool] || '';
+        }
+
+        // 获取鼠标位置
+        function getMousePos(e) {
+            const rect = canvas.getBoundingClientRect();
+            return {
+                x: e.clientX - rect.left,
+                y: e.clientY - rect.top
+            };
+        }
+
+        // 创建图形
+        function createShape(type, x, y, width, height) {
+            const id = `shape-${state.nextId++}`;
+            const shape = {
+                id,
+                type,
+                x, y, width, height,
+                fill: '#fff',
+                stroke: '#333',
+                strokeWidth: 2,
+                text: ''
+            };
+            state.shapes.push(shape);
+            renderShape(shape);
+            return shape;
+        }
+
+        // 渲染图形
+        function renderShape(shape) {
+            let element = document.getElementById(shape.id);
+            if (!element) {
+                element = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                element.id = shape.id;
+                element.style.cursor = 'move';
+                shapesGroup.appendChild(element);
+            }
+
+            let path = '';
+            const { x, y, width, height } = shape;
+
+            switch (shape.type) {
+                case 'rectangle':
+                    element.innerHTML = `
+                        <rect x="${x}" y="${y}" width="${width}" height="${height}"
+                              fill="${shape.fill}" stroke="${shape.stroke}" 
+                              stroke-width="${shape.strokeWidth}" rx="4"/>
+                    `;
+                    break;
+                case 'circle':
+                    const r = Math.min(width, height) / 2;
+                    element.innerHTML = `
+                        <circle cx="${x + r}" cy="${y + r}" r="${r}"
+                                fill="${shape.fill}" stroke="${shape.stroke}" 
+                                stroke-width="${shape.strokeWidth}"/>
+                    `;
+                    break;
+                case 'ellipse':
+                    element.innerHTML = `
+                        <ellipse cx="${x + width/2}" cy="${y + height/2}"
+                                 rx="${width/2}" ry="${height/2}"
+                                 fill="${shape.fill}" stroke="${shape.stroke}" 
+                                 stroke-width="${shape.strokeWidth}"/>
+                    `;
+                    break;
+                case 'diamond':
+                    path = `M${x + width/2},${y} L${x + width},${y + height/2} L${x + width/2},${y + height} L${x},${y + height/2} Z`;
+                    element.innerHTML = `
+                        <path d="${path}" fill="${shape.fill}" stroke="${shape.stroke}" 
+                              stroke-width="${shape.strokeWidth}"/>
+                    `;
+                    break;
+                case 'parallelogram':
+                    const offset = width * 0.2;
+                    path = `M${x + offset},${y} L${x + width},${y} L${x + width - offset},${y + height} L${x},${y + height} Z`;
+                    element.innerHTML = `
+                        <path d="${path}" fill="${shape.fill}" stroke="${shape.stroke}" 
+                              stroke-width="${shape.strokeWidth}"/>
+                    `;
+                    break;
+                case 'hexagon':
+                    const w = width, h = height;
+                    path = `M${x + w*0.25},${y} L${x + w*0.75},${y} L${x + w},${y + h/2} L${x + w*0.75},${y + h} L${x + w*0.25},${y + h} L${x},${y + h/2} Z`;
+                    element.innerHTML = `
+                        <path d="${path}" fill="${shape.fill}" stroke="${shape.stroke}" 
+                              stroke-width="${shape.strokeWidth}"/>
+                    `;
+                    break;
+            }
+
+            // 添加文字
+            if (shape.text) {
+                const textY = y + height / 2;
+                const textX = x + width / 2;
+                element.innerHTML += `
+                    <text x="${textX}" y="${textY}" text-anchor="middle" 
+                          dominant-baseline="middle" font-size="14" fill="#333">${shape.text}</text>
+                `;
+            }
+
+            // 绑定事件
+            element.onmousedown = (e) => onShapeMouseDown(e, shape);
+            element.ondblclick = () => onShapeDoubleClick(shape);
+        }
+
+        // 创建连接线
+        function createLine(fromId, toId) {
+            const line = {
+                id: `line-${state.nextId++}`,
+                from: fromId,
+                to: toId,
+                stroke: '#333',
+                strokeWidth: 2
+            };
+            state.lines.push(line);
+            renderLine(line);
+            return line;
+        }
+
+        // 渲染连接线
+        function renderLine(line) {
+            let element = document.getElementById(line.id);
+            if (!element) {
+                element = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                element.id = line.id;
+                element.setAttribute('marker-end', 'url(#arrowhead)');
+                linesGroup.appendChild(element);
+            }
+
+            const fromShape = state.shapes.find(s => s.id === line.from);
+            const toShape = state.shapes.find(s => s.id === line.to);
+            if (!fromShape || !toShape) return;
+
+            const fromCenter = getShapeCenter(fromShape);
+            const toCenter = getShapeCenter(toShape);
+
+            element.setAttribute('x1', fromCenter.x);
+            element.setAttribute('y1', fromCenter.y);
+            element.setAttribute('x2', toCenter.x);
+            element.setAttribute('y2', toCenter.y);
+            element.setAttribute('stroke', line.stroke);
+            element.setAttribute('stroke-width', line.strokeWidth);
+        }
+
+        // 获取图形中心点
+        function getShapeCenter(shape) {
+            return {
+                x: shape.x + shape.width / 2,
+                y: shape.y + shape.height / 2
+            };
+        }
+
+        // 鼠标事件处理
+        canvas.addEventListener('mousedown', onMouseDown);
+        canvas.addEventListener('mousemove', onMouseMove);
+        canvas.addEventListener('mouseup', onMouseUp);
+
+        let mouseDownPos = null;
+
+        function onMouseDown(e) {
+            if (e.target.closest('g')) return;
+            
+            const pos = getMousePos(e);
+            mouseDownPos = pos;
+
+            if (state.tool === 'line') {
+                // 连线模式在图形上处理
+            } else if (['rectangle', 'circle', 'diamond', 'parallelogram', 'ellipse', 'hexagon'].includes(state.tool)) {
+                state.isDrawing = true;
+                state.dragStart = pos;
+            } else if (state.tool === 'select') {
+                deselectAll();
+            }
+        }
+
+        function onMouseMove(e) {
+            const pos = getMousePos(e);
+
+            if (state.isDragging && state.selectedId) {
+                const shape = state.shapes.find(s => s.id === state.selectedId);
+                if (shape) {
+                    shape.x = pos.x - state.dragOffset.x;
+                    shape.y = pos.y - state.dragOffset.y;
+                    renderShape(shape);
+                    updateSelectionBox();
+                    renderAllLines();
+                }
+            } else if (state.isDrawing && state.tool !== 'select') {
+                // 实时预览可以在这里添加
+            }
+        }
+
+        function onMouseUp(e) {
+            if (!mouseDownPos) return;
+
+            const pos = getMousePos(e);
+            const dx = Math.abs(pos.x - mouseDownPos.x);
+            const dy = Math.abs(pos.y - mouseDownPos.y);
+
+            if (state.isDrawing && dx > 10 && dy > 10) {
+                const width = Math.abs(pos.x - state.dragStart.x);
+                const height = Math.abs(pos.y - state.dragStart.y);
+                const x = Math.min(pos.x, state.dragStart.x);
+                const y = Math.min(pos.y, state.dragStart.y);
+
+                const shape = createShape(state.tool, x, y, width, height);
+                selectShape(shape.id);
+            }
+
+            state.isDrawing = false;
+            state.isDragging = false;
+            mouseDownPos = null;
+        }
+
+        function onShapeMouseDown(e, shape) {
+            e.stopPropagation();
+            
+            if (state.tool === 'line') {
+                if (!state.lineStart) {
+                    state.lineStart = shape.id;
+                    highlightShape(shape.id, true);
+                } else if (state.lineStart !== shape.id) {
+                    createLine(state.lineStart, shape.id);
+                    highlightShape(state.lineStart, false);
+                    state.lineStart = null;
+                }
+                return;
+            }
+
+            if (state.tool === 'select') {
+                selectShape(shape.id);
+                state.isDragging = true;
+                const pos = getMousePos(e);
+                state.dragOffset = {
+                    x: pos.x - shape.x,
+                    y: pos.y - shape.y
+                };
+            }
+        }
+
+        function onShapeDoubleClick(shape) {
+            const text = prompt('输入文字:', shape.text);
+            if (text !== null) {
+                shape.text = text;
+                renderShape(shape);
+            }
+        }
+
+        function highlightShape(id, active) {
+            const shape = state.shapes.find(s => s.id === id);
+            if (shape) {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.style.filter = active ? 'drop-shadow(0 0 4px #1890ff)' : '';
+                }
+            }
+        }
+
+        function selectShape(id) {
+            state.selectedId = id;
+            updateSelectionBox();
+            showProperties();
+        }
+
+        function deselectAll() {
+            state.selectedId = null;
+            selectionGroup.innerHTML = '';
+            propContent.innerHTML = '<p style="color: #999; font-size: 13px;">选择一个元素以编辑属性</p>';
+        }
+
+        function updateSelectionBox() {
+            selectionGroup.innerHTML = '';
+            if (!state.selectedId) return;
+
+            const shape = state.shapes.find(s => s.id === state.selectedId);
+            if (!shape) return;
+
+            const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            rect.setAttribute('x', shape.x - 4);
+            rect.setAttribute('y', shape.y - 4);
+            rect.setAttribute('width', shape.width + 8);
+            rect.setAttribute('height', shape.height + 8);
+            rect.setAttribute('fill', 'none');
+            rect.setAttribute('stroke', '#1890ff');
+            rect.setAttribute('stroke-width', '1');
+            rect.setAttribute('stroke-dasharray', '4,4');
+            selectionGroup.appendChild(rect);
+
+            // 添加调整手柄
+            const handles = [
+                { x: shape.x - 4, y: shape.y - 4 },
+                { x: shape.x + shape.width - 4, y: shape.y - 4 },
+                { x: shape.x - 4, y: shape.y + shape.height - 4 },
+                { x: shape.x + shape.width - 4, y: shape.y + shape.height - 4 }
+            ];
+
+            handles.forEach(h => {
+                const handle = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                handle.setAttribute('x', h.x);
+                handle.setAttribute('y', h.y);
+                handle.setAttribute('width', 8);
+                handle.setAttribute('height', 8);
+                handle.setAttribute('fill', '#fff');
+                handle.setAttribute('stroke', '#1890ff');
+                handle.setAttribute('stroke-width', '1');
+                selectionGroup.appendChild(handle);
+            });
+        }
+
+        function showProperties() {
+            const shape = state.shapes.find(s => s.id === state.selectedId);
+            if (!shape) return;
+
+            propContent.innerHTML = `
+                <div class="prop-group">
+                    <label>文字内容</label>
+                    <input type="text" id="propText" value="${shape.text}" placeholder="输入文字">
+                </div>
+                <div class="prop-group">
+                    <label>填充颜色</label>
+                    <input type="color" id="propFill" value="${shape.fill}">
+                </div>
+                <div class="prop-group">
+                    <label>边框颜色</label>
+                    <input type="color" id="propStroke" value="${shape.stroke}">
+                </div>
+                <div class="prop-group">
+                    <label>边框宽度</label>
+                    <input type="number" id="propStrokeWidth" value="${shape.strokeWidth}" min="1" max="10">
+                </div>
+                <button class="action-btn btn-danger" id="deleteShape">删除图形</button>
+            `;
+
+            // 绑定属性变更
+            document.getElementById('propText').oninput = (e) => {
+                shape.text = e.target.value;
+                renderShape(shape);
+            };
+            document.getElementById('propFill').oninput = (e) => {
+                shape.fill = e.target.value;
+                renderShape(shape);
+            };
+            document.getElementById('propStroke').oninput = (e) => {
+                shape.stroke = e.target.value;
+                renderShape(shape);
+            };
+            document.getElementById('propStrokeWidth').oninput = (e) => {
+                shape.strokeWidth = parseInt(e.target.value);
+                renderShape(shape);
+            };
+            document.getElementById('deleteShape').onclick = () => {
+                deleteShape(shape.id);
+            };
+        }
+
+        function deleteShape(id) {
+            state.shapes = state.shapes.filter(s => s.id !== id);
+            state.lines = state.lines.filter(l => l.from !== id && l.to !== id);
+            document.getElementById(id)?.remove();
+            state.lines.forEach(line => renderLine(line));
+            deselectAll();
+        }
+
+        function renderAllLines() {
+            state.lines.forEach(line => renderLine(line));
+        }
+
+        // 导出功能
+        document.getElementById('exportPng').addEventListener('click', exportPNG);
+        document.getElementById('exportSvg').addEventListener('click', exportSVG);
+        document.getElementById('clearBtn').addEventListener('click', () => {
+            if (confirm('确定要清空画布吗？')) {
+                state.shapes = [];
+                state.lines = [];
+                shapesGroup.innerHTML = '';
+                linesGroup.innerHTML = '';
+                deselectAll();
+            }
+        });
+
+        function exportSVG() {
+            const svgData = new XMLSerializer().serializeToString(canvas);
+            const blob = new Blob([svgData], { type: 'image/svg+xml' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'diagram.svg';
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function exportPNG() {
+            const svgData = new XMLSerializer().serializeToString(canvas);
+            const canvas2 = document.createElement('canvas');
+            const ctx = canvas2.getContext('2d');
+            const img = new Image();
+            
+            const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(svgBlob);
+            
+            img.onload = () => {
+                canvas2.width = canvas.clientWidth;
+                canvas2.height = canvas.clientHeight;
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(0, 0, canvas2.width, canvas2.height);
+                ctx.drawImage(img, 0, 0);
+                
+                const pngUrl = canvas2.toDataURL('image/png');
+                const link = document.createElement('a');
+                link.href = pngUrl;
+                link.download = 'diagram.png';
+                link.click();
+                URL.revokeObjectURL(url);
+            };
+            img.src = url;
+        }
+
+        // 键盘快捷键
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Delete' && state.selectedId) {
+                deleteShape(state.selectedId);
+            }
+            if (e.key === 'Escape') {
+                state.lineStart = null;
+                document.querySelectorAll('[style*="drop-shadow"]').forEach(el => {
+                    el.style.filter = '';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "password-generator",
+  "version": "1.0.0",
+  "description": "A modern password generator with strength detection and memorable passwords",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "password",
+    "generator",
+    "security",
+    "tool"
+  ],
+  "author": "",
+  "license": "MIT"
+}

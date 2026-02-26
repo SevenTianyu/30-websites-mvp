@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网站速度测试 - 性能分析工具</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #0f172a; color: white; min-height: 100vh; padding: 40px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { text-align: center; margin-bottom: 40px; }
+        .test-box { background: #1e293b; padding: 30px; border-radius: 16px; margin-bottom: 30px; }
+        .input-group { display: flex; gap: 15px; }
+        input { flex: 1; padding: 15px; border: none; border-radius: 8px; font-size: 1rem; }
+        button { padding: 15px 40px; background: #10b981; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem; }
+        .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px; }
+        .metric { background: #1e293b; padding: 20px; border-radius: 12px; text-align: center; }
+        .metric-value { font-size: 2rem; font-weight: bold; color: #10b981; }
+        .metric-label { color: #94a3b8; margin-top: 5px; }
+        .suggestions { background: #1e293b; padding: 20px; border-radius: 12px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ 网站速度测试</h1>
+        
+        <div class="test-box">
+            <div class="input-group">
+                <input type="text" id="urlInput" placeholder="输入网站URL...">
+                <button onclick="testSpeed()">开始测试</button>
+            </div>
+        </div>
+        
+        <div class="results" id="results" style="display: none;">
+            <div class="metric">
+                <div class="metric-value" id="loadTime">--</div>
+                <div class="metric-label">加载时间(ms)</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value" id="score">--</div>
+                <div class="metric-label">性能评分</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value" id="fcp">--</div>
+                <div class="metric-label">FCP(ms)</div>
+            </div>
+        </div>
+        
+        <div class="suggestions" id="suggestions" style="display: none;"></div>
+    </div>
+
+    <script>
+        async function testSpeed() {
+            const url = document.getElementById('urlInput').value;
+            if (!url) return alert('请输入URL');
+            
+            document.getElementById('results').style.display = 'grid';
+            document.getElementById('loadTime').textContent = '...';
+            
+            const res = await fetch('/api/speed-test', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ url })
+            });
+            const data = await res.json();
+            
+            document.getElementById('loadTime').textContent = data.loadTime;
+            document.getElementById('score').textContent = data.score;
+            document.getElementById('fcp').textContent = Math.round(data.fcp);
+            
+            document.getElementById('suggestions').style.display = 'block';
+            document.getElementById('suggestions').innerHTML = `
+                <h3>优化建议</h3>
+                <ul>${data.suggestions.map(s => `<li>${s}</li>`).join('')}</ul>
+            `;
+        }
+    </script>
+</body>
+</html>

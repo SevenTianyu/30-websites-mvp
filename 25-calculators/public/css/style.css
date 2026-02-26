@@ -1,0 +1,489 @@
+/* ===== 基础样式 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --primary-light: #818cf8;
+    --secondary: #06b6d4;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --dark: #1e293b;
+    --gray: #64748b;
+    --light-gray: #e2e8f0;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    --radius: 12px;
+    --radius-sm: 8px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: var(--dark);
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== 头部样式 ===== */
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    color: white;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* ===== 标签导航 ===== */
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    padding: 10px;
+    border-radius: var(--radius);
+    backdrop-filter: blur(10px);
+}
+
+.tab-btn {
+    padding: 10px 16px;
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.tab-btn:hover {
+    background: rgba(255,255,255,0.2);
+    color: white;
+}
+
+.tab-btn.active {
+    background: white;
+    color: var(--primary);
+    box-shadow: var(--shadow);
+}
+
+/* ===== 标签内容 ===== */
+main {
+    flex: 1;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== 计算器卡片 ===== */
+.calc-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: var(--shadow-lg);
+}
+
+.calc-card h2 {
+    font-size: 1.3rem;
+    color: var(--dark);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ===== 科学计算器 ===== */
+.calculator-wrapper {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.display {
+    background: var(--dark);
+    padding: 20px;
+    text-align: right;
+}
+
+.history {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.9rem;
+    min-height: 20px;
+    margin-bottom: 5px;
+}
+
+.current {
+    color: white;
+    font-size: 2.5rem;
+    font-weight: 300;
+    word-break: break-all;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--light-gray);
+}
+
+.btn {
+    background: white;
+    border: none;
+    padding: 20px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    background: var(--bg);
+}
+
+.btn:active {
+    background: var(--light-gray);
+}
+
+.btn.func {
+    background: #f1f5f9;
+    color: var(--gray);
+}
+
+.btn.operator {
+    background: var(--primary-light);
+    color: white;
+    font-size: 1.4rem;
+}
+
+.btn.operator:hover {
+    background: var(--primary);
+}
+
+.btn.equals {
+    background: var(--primary);
+    color: white;
+    grid-column: span 2;
+    font-size: 1.4rem;
+}
+
+.btn.equals:hover {
+    background: var(--primary-dark);
+}
+
+/* ===== 输入组 ===== */
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--gray);
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.input-group input[type="number"],
+.input-group input[type="date"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--light-gray);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.radio-group {
+    display: flex;
+    gap: 15px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.radio-label input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+}
+
+/* ===== 计算按钮 ===== */
+.calc-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+}
+
+.calc-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+}
+
+.calc-btn:active {
+    transform: translateY(0);
+}
+
+/* ===== 结果框 ===== */
+.result-box {
+    margin-top: 20px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border-radius: var(--radius-sm);
+    border-left: 4px solid var(--primary);
+}
+
+.result-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-align: center;
+}
+
+.result-status {
+    text-align: center;
+    margin-top: 8px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-block;
+    left: 50%;
+    position: relative;
+    transform: translateX(-50%);
+}
+
+.result-status.underweight {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.result-status.normal {
+    background: #d1fae5;
+    color: #059669;
+}
+
+.result-status.overweight {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.result-status.obese {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.result-detail {
+    text-align: center;
+    color: var(--gray);
+    margin-top: 10px;
+    font-size: 0.95rem;
+}
+
+/* BMI 刻度尺 */
+.bmi-scale {
+    display: flex;
+    margin-top: 15px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    text-align: center;
+    font-size: 0.75rem;
+}
+
+.scale-item {
+    flex: 1;
+    padding: 8px 4px;
+    color: white;
+    font-weight: 500;
+}
+
+.scale-item.underweight { background: #3b82f6; }
+.scale-item.normal { background: #22c55e; }
+.scale-item.overweight { background: #f59e0b; }
+.scale-item.obese { background: #ef4444; }
+
+/* 结果网格 */
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+}
+
+.result-item {
+    text-align: center;
+    padding: 15px;
+    background: white;
+    border-radius: var(--radius-sm);
+}
+
+.result-item .label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--gray);
+    margin-bottom: 5px;
+}
+
+.result-item .value {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.result-item .value.highlight {
+    color: var(--primary);
+    font-size: 1.4rem;
+}
+
+.result-item .value.profit {
+    color: var(--success);
+}
+
+/* ===== 日期计算器标签 ===== */
+.date-calc-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.date-tab-btn {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid var(--light-gray);
+    background: white;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.date-tab-btn.active {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: #eef2ff;
+}
+
+.date-tab-content {
+    display: none;
+}
+
+.date-tab-content.active {
+    display: block;
+}
+
+/* ===== 底部 ===== */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.85rem;
+}
+
+/* ===== 响应式设计 ===== */
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .tabs {
+        padding: 8px;
+        gap: 5px;
+    }
+    
+    .tab-btn {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+    
+    .calc-card {
+        padding: 18px;
+    }
+    
+    .calc-card h2 {
+        font-size: 1.1rem;
+    }
+    
+    .display {
+        padding: 15px;
+    }
+    
+    .current {
+        font-size: 2rem;
+    }
+    
+    .btn {
+        padding: 15px;
+        font-size: 1.1rem;
+    }
+    
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .bmi-scale {
+        font-size: 0.65rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .container {
+        max-width: 700px;
+    }
+    
+    .calc-card {
+        padding: 30px;
+    }
+}
