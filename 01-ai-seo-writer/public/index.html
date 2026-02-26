@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI SEO内容生成器 - 使用AI快速创建SEO优化的高质量文章，提升网站排名">
+    <title>AI SEO Writer - 智能SEO内容生成工具</title>
+    
+    <!-- Google AdSense 预留 -->
+    <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXX"></script> -->
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">
+                <i class="fas fa-feather-alt"></i>
+                <span>AI SEO Writer</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features">功能</a>
+                <a href="#pricing">定价</a>
+                <a href="#generator">开始创作</a>
+                <button class="btn btn-primary" id="upgradeBtn">升级专业版</button>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 顶部广告位 -->
+    <div class="ad-container ad-top">
+        <div class="ad-label">广告</div>
+        <!-- Google AdSense 广告位 -->
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXX"
+             data-ad-slot="XXXXX"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <div class="ad-placeholder">
+            <i class="fas fa-ad"></i>
+            <span>广告位预留 - 配置Google AdSense后显示</span>
+        </div>
+    </div>
+
+    <!-- Hero 区域 -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>用 AI 快速创建 <span class="gradient-text">SEO优化</span> 的内容</h1>
+                <p class="hero-subtitle">输入关键词，几秒钟生成高质量文章。内置SEO分析工具，帮你优化内容排名。</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">10万+</span>
+                        <span class="stat-label">文章已生成</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">SEO评分提升</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">5分钟</span>
+                        <span class="stat-label">平均创作时间</span>
+                    </div>
+                </div>
+                <div class="hero-cta">
+                    <a href="#generator" class="btn btn-large btn-primary">
+                        <i class="fas fa-magic"></i>
+                        免费开始创作
+                    </a>
+                    <span class="hero-note">无需信用卡 · 免费版每月5次</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="preview-card">
+                    <div class="preview-header">
+                        <i class="fas fa-search"></i>
+                        <span>关键词：数字营销</span>
+                    </div>
+                    <div class="preview-content">
+                        <div class="preview-line long"></div>
+                        <div class="preview-line medium"></div>
+                        <div class="preview-line short"></div>
+                        <div class="preview-line long"></div>
+                        <div class="preview-line medium"></div>
+                    </div>
+                    <div class="preview-score">
+                        <div class="score-ring">
+                            <span>92</span>
+                        </div>
+                        <span>SEO评分</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 功能特性 -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">为什么选择 AI SEO Writer？</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI 智能生成</h3>
+                    <p>基于先进AI模型，几秒钟生成高质量、原创的文章内容</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>实时SEO分析</h3>
+                    <p>关键词密度、可读性评分、结构优化建议一目了然</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>多语言支持</h3>
+                    <p>支持中文、英文等多种语言的内容生成和优化</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>快速高效</h3>
+                    <p>告别写作瓶颈，将创作时间从几小时缩短到几分钟</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-export"></i>
+                    </div>
+                    <h3>一键导出</h3>
+                    <p>支持导出为 Markdown、Word、PDF 等多种格式</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>历史记录</h3>
+                    <p>自动保存所有生成的内容，随时查看和编辑</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 内容生成器 -->
+    <section class="generator" id="generator">
+        <div class="container">
+            <h2 class="section-title">开始创作</h2>
+            
+            <div class="generator-layout">
+                <!-- 左侧：生成表单 -->
+                <div class="generator-form">
+                    <div class="form-group">
+                        <label for="keyword">
+                            <i class="fas fa-key"></i>
+                            关键词/主题
+                            <span class="required">*</span>
+                        </label>
+                        <input type="text" id="keyword" placeholder="例如：数字营销、健康饮食、Python教程..." autocomplete="off">
+                        <div class="keyword-suggestions" id="keywordSuggestions"></div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tone">
+                                <i class="fas fa-palette"></i>
+                                语气风格
+                            </label>
+                            <select id="tone">
+                                <option value="professional">专业正式</option>
+                                <option value="casual">轻松随意</option>
+                                <option value="friendly">友好亲和</option>
+                                <option value="persuasive">说服力强</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="length">
+                                <i class="fas fa-ruler"></i>
+                                文章长度
+                            </label>
+                            <select id="length">
+                                <option value="short">简短 (~500字)</option>
+                                <option value="medium" selected>中等 (~1000字)</option>
+                                <option value="long">详细 (~2000字)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="language">
+                            <i class="fas fa-language"></i>
+                            语言
+                        </label>
+                        <select id="language">
+                            <option value="zh" selected>中文</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-large btn-primary btn-generate" id="generateBtn">
+                        <i class="fas fa-magic"></i>
+                        <span>生成内容</span>
+                        <div class="spinner hidden"></div>
+                    </button>
+                    
+                    <div class="usage-info" id="usageInfo">
+                        <i class="fas fa-info-circle"></i>
+                        <span>免费版剩余次数：5/5 次本月</span>
+                    </div>
+                </div>
+                
+                <!-- 右侧：结果展示 -->
+                <div class="generator-result">
+                    <div class="result-tabs">
+                        <button class="tab-btn active" data-tab="content">
+                            <i class="fas fa-file-alt"></i>
+                            内容
+                        </button>
+                        <button class="tab-btn" data-tab="analysis">
+                            <i class="fas fa-chart-pie"></i>
+                            SEO分析
+                        </button>
+                    </div>
+                    
+                    <div class="result-content" id="resultContent">
+                        <div class="empty-state">
+                            <i class="fas fa-pen-fancy"></i>
+                            <p>输入关键词并点击生成，AI将为你创作SEO优化的内容</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 操作按钮 -->
+                    <div class="result-actions hidden" id="resultActions">
+                        <button class="btn btn-secondary" id="copyBtn">
+                            <i class="fas fa-copy"></i>
+                            复制
+                        </button>
+                        <button class="btn btn-secondary" id="downloadBtn">
+                            <i class="fas fa-download"></i>
+                            导出
+                        </button>
+                        <button class="btn btn-secondary" id="analyzeBtn">
+                            <i class="fas fa-sync"></i>
+                            重新分析
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEO分析展示区域 -->
+    <div class="seo-panel hidden" id="seoPanel">
+        <div class="container">
+            <div class="seo-grid">
+                <div class="seo-card score-card">
+                    <div class="seo-score" id="seoScore">--</div>
+                    <div class="seo-score-label">SEO总分</div>
+                    <div class="seo-score-bar">
+                        <div class="seo-score-fill" id="seoScoreFill"></div>
+                    </div>
+                </div>
+                <div class="seo-card">
+                    <div class="seo-metric">
+                        <i class="fas fa-font"></i>
+                        <div>
+                            <span class="metric-value" id="wordCount">--</span>
+                            <span class="metric-label">字数</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="seo-card">
+                    <div class="seo-metric">
+                        <i class="fas fa-percentage"></i>
+                        <div>
+                            <span class="metric-value" id="keywordDensity">--</span>
+                            <span class="metric-label">关键词密度</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="seo-card">
+                    <div class="seo-metric">
+                        <i class="fas fa-book-reader"></i>
+                        <div>
+                            <span class="metric-value" id="readabilityScore">--</span>
+                            <span class="metric-label">可读性评分</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="suggestions" id="suggestions">
+                <h4><i class="fas fa-lightbulb"></i> 优化建议</h4>
+                <ul id="suggestionsList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 定价方案 -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">选择适合你的方案</h2>
+            <p class="section-subtitle">从免费开始，随时升级解锁更多功能</p>
+            
+            <div class="pricing-toggle">
+                <span class="active">月付</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="billingToggle">
+                    <span class="toggle-slider"></span>
+                </label>
+                <span>年付 <span class="save-badge">省20%</span></span>
+            </div>
+            
+            <div class="pricing-grid" id="pricingGrid">
+                <!-- 由JS动态生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 侧边广告位 -->
+    <aside class="ad-sidebar">
+        <div class="ad-label">广告</div>
+        <div class="ad-placeholder">
+            <i class="fas fa-ad"></i>
+            <span>侧边广告位</span>
+        </div>
+    </aside>
+
+    <!-- 底部广告 -->
+    <div class="ad-container ad-bottom">
+        <div class="ad-label">广告</div>
+        <div class="ad-placeholder">
+            <i class="fas fa-ad"></i>
+            <span>底部广告位预留</span>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <i class="fas fa-feather-alt"></i>
+                        <span>AI SEO Writer</span>
+                    </a>
+                    <p>AI驱动的SEO内容生成工具，助你快速提升网站流量。</p>
+                </div>
+                <div class="footer-links">
+                    <h4>产品</h4>
+                    <a href="#features">功能</a>
+                    <a href="#pricing">定价</a>
+                    <a href="#generator">开始创作</a>
+                </div>
+                <div class="footer-links">
+                    <h4>资源</h4>
+                    <a href="#">使用教程</a>
+                    <a href="#">SEO指南</a>
+                    <a href="#">博客</a>
+                </div>
+                <div class="footer-links">
+                    <h4>支持</h4>
+                    <a href="#">帮助中心</a>
+                    <a href="#">联系我们</a>
+                    <a href="#">隐私政策</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 AI SEO Writer. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 提示消息 -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">操作成功</span>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
